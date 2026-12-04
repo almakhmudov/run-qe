@@ -1,6 +1,6 @@
 # run-qe
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24841666.svg)](https://doi.org/10.5281/zenodo.24841666)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24841665.svg)](https://doi.org/10.5281/zenodo.24841665)
 
 A Claude skill for setting up, running, checking and troubleshooting the **typical**
 [Quantum ESPRESSO](https://www.quantum-espresso.org/) (QE) jobs, for **QE 6.8 and QE 7.5**
@@ -107,6 +107,9 @@ To cite run-qe itself, use the DOI of the version you used; GitHub's "Cite this 
 button (from `CITATION.cff`) gives the reference. Version 0.1.0:
 
 > Makhmudov, A. (2026). run-qe (Version 0.1.0). Zenodo. https://doi.org/10.5281/zenodo.24841666
+
+In a paper, cite the version you used, as above. To refer to the project as a whole (all versions,
+always resolving to the latest), use the concept DOI https://doi.org/10.5281/zenodo.24841665.
 
 Please also cite the codes and data you use:
 

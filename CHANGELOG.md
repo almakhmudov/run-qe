@@ -6,7 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 ### Added
-- `CITATION.cff` and Zenodo DOI badge (version 0.1.0: 10.5281/zenodo.24841666).
+- `CITATION.cff` and Zenodo DOI badge (concept DOI 10.5281/zenodo.24841665, all versions;
+  version 0.1.0: 10.5281/zenodo.24841666).
 
 ## [0.1.0] - 2026-12-04
 ### Added

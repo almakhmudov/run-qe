@@ -8,7 +8,14 @@ authors:
     given-names: Albert
 version: 0.1.0
 date-released: 2026-12-04
-doi: 10.5281/zenodo.24841666
+doi: 10.5281/zenodo.24841665
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24841665
+    description: "Concept DOI: all versions, resolves to the latest."
+  - type: doi
+    value: 10.5281/zenodo.24841666
+    description: "Version 0.1.0."
 license: MIT
 repository-code: "https://github.com/almakhmudov/run-qe"
 keywords:
