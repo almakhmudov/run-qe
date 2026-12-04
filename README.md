@@ -1,5 +1,7 @@
 # run-qe
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24841666.svg)](https://doi.org/10.5281/zenodo.24841666)
+
 A Claude skill for setting up, running, checking and troubleshooting the **typical**
 [Quantum ESPRESSO](https://www.quantum-espresso.org/) (QE) jobs, for **QE 6.8 and QE 7.5**
 with the differences between them flagged. It works in Claude Code and in the Claude apps
@@ -101,7 +103,12 @@ Pseudopotentials are not included; the skill proposes files from the libraries l
 
 ## How to cite
 
-Please cite the codes and data you use:
+To cite run-qe itself, use the DOI of the version you used; GitHub's "Cite this repository"
+button (from `CITATION.cff`) gives the reference. Version 0.1.0:
+
+> Makhmudov, A. (2026). run-qe (Version 0.1.0). Zenodo. https://doi.org/10.5281/zenodo.24841666
+
+Please also cite the codes and data you use:
 
 - Quantum ESPRESSO: P. Giannozzi et al., J. Phys.: Condens. Matter 21, 395502 (2009);
   P. Giannozzi et al., J. Phys.: Condens. Matter 29, 465901 (2017);
