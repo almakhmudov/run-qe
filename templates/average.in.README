@@ -1,0 +1,9 @@
+average.x input is positional (no namelist):
+  line 1: number of files (1)
+  line 2: file written by pp.x (filplot)
+  line 3: weight of that file (1.0)
+  line 4: number of points of the interpolated planar average (npt)
+  line 5: direction normal to the planes (3 = z)
+  line 6: window for the macroscopic average, in bohr (for example one interlayer distance)
+Output avg.dat: z (bohr), planar average, macroscopic average (Ry). Work function =
+vacuum level minus Fermi energy (convert Ry to eV).

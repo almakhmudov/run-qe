@@ -1,0 +1,9 @@
+phonons of Si at Gamma
+&INPUTPH
+  prefix = 'si'
+  outdir = './tmp'
+  tr2_ph = 1.0d-14
+  fildyn = 'si.dynG'
+  epsil = .true.
+/
+0.0 0.0 0.0

@@ -1,0 +1,24 @@
+&CONTROL
+  calculation = 'scf'
+  prefix      = '{PREFIX}'
+  outdir      = './tmp'
+  pseudo_dir  = '{PSEUDO_DIR}'
+/
+&SYSTEM
+  ibrav = 2, celldm(1) = 10.26, nat = 2, ntyp = 1
+  ecutwfc   = 30.0
+  noncolin  = .true.
+  lspinorb  = .true.            ! needs fully relativistic PPs (pp_info.py shows FR)
+  occupations = 'smearing', smearing = 'mv', degauss = 0.01
+  ! magnetic case: starting_magnetization(1) = 0.3, angle1(1) = 90, angle2(1) = 0
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+/
+ATOMIC_SPECIES
+  Si  28.086  {Si_FR_UPF}
+ATOMIC_POSITIONS (crystal)
+  Si  0.00  0.00  0.00
+  Si  0.25  0.25  0.25
+K_POINTS (automatic)
+  6 6 6 0 0 0

@@ -1,0 +1,9 @@
+&INPUTPP
+  outdir = './tmp'
+  prefix = 'si'
+  seedname = 'si'
+  write_mmn = .true.
+  write_amn = .true.
+  write_unk = .false.
+  atom_proj = .true.
+/

@@ -1,0 +1,12 @@
+&INPUTPP
+  prefix   = 'si'
+  outdir   = './tmp'
+  filplot  = 'si.rho.dat'
+  plot_num = 0                   ! 0 density; 6 spin polarisation; 7 |psi|^2 of kband; 8 ELF; 5 STM; 11 V_bare + V_H
+  ! kpoint = 1, kband = 4        ! for plot_num = 7 (LSDA: spin-down k-points follow the spin-up ones)
+/
+&PLOT
+  iflag = 3                      ! 3D
+  output_format = 6              ! Gaussian cube
+  fileout = 'si.rho.cube'
+/

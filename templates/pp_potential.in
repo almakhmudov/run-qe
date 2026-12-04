@@ -1,0 +1,6 @@
+&INPUTPP
+  prefix   = 'slab'
+  outdir   = './tmp'
+  filplot  = 'slab.vtot.dat'
+  plot_num = 11                  ! bare + Hartree potential (the dipole sawtooth is NOT included)
+/

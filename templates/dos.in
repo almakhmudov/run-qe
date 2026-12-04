@@ -1,0 +1,7 @@
+&DOS
+  prefix  = 'si'
+  outdir  = './tmp'
+  fildos  = 'si.dos'
+  DeltaE  = 0.01               ! eV
+  ! degauss = 0.01             ! Ry; only if the nscf used smearing
+/

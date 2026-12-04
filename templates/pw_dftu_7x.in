@@ -1,0 +1,34 @@
+! DFT+U, QE 7.1 and later (HUBBARD card). For QE 6.x use pw_dftu_68.in.
+&CONTROL
+  calculation = 'scf'
+  prefix      = 'mno'
+  outdir      = './tmp'
+  pseudo_dir  = '{PSEUDO_DIR}'
+/
+&SYSTEM
+  ibrav = 0, nat = 4, ntyp = 3
+  ecutwfc = 45.0, ecutrho = 360.0
+  nspin = 2
+  starting_magnetization(1) =  0.5
+  starting_magnetization(2) = -0.5
+  occupations = 'smearing', smearing = 'gaussian', degauss = 0.005
+/
+&ELECTRONS
+  conv_thr = 1.0d-9
+  mixing_beta = 0.3
+/
+ATOMIC_SPECIES
+  Mn1  54.938  {Mn_UPF}
+  Mn2  54.938  {Mn_UPF}
+  O    15.999  {O_UPF}
+CELL_PARAMETERS (angstrom)
+  {AFM rhombohedral cell, 3 lines}
+ATOMIC_POSITIONS (crystal)
+  {4 lines: Mn1, Mn2, O, O}
+K_POINTS (automatic)
+  4 4 4 0 0 0
+HUBBARD (ortho-atomic)           ! atomic | ortho-atomic | norm-atomic | wf | pseudo
+  U Mn1-3d 4.0                   ! eV; manifold label after the species label
+  U Mn2-3d 4.0
+  ! U O-2p 0.0                   ! include if O-2p is perturbed by hp.x
+  ! V Mn1-3d O-2p 1 3 0.5        ! DFT+U+V: atom indices I J (see Doc/Hubbard_input.pdf)

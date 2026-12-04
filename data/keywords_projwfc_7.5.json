@@ -1,0 +1,198 @@
+{
+ "cards": {},
+ "executable": "projwfc.x",
+ "namelists": {
+  "PROJWFC": {
+   "DeltaE": {
+    "default": "",
+    "dimension": null,
+    "info": "energy grid step (eV)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "Emax": {
+    "default": "(band extrema)",
+    "dimension": null,
+    "info": "min & max energy (eV) for DOS plot",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "Emin": {
+    "default": "(band extrema)",
+    "dimension": null,
+    "info": "min & max energy (eV) for DOS plot",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "degauss": {
+    "default": "0.0",
+    "dimension": null,
+    "info": "gaussian broadening, Ry (not eV!)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "diag_basis": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "if .false.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "filpdos": {
+    "default": "(value of prefix variable)",
+    "dimension": null,
+    "info": "prefix for output files containing PDOS(E)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "filproj": {
+    "default": "(standard output)",
+    "dimension": null,
+    "info": "file containing the projections",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "irmax": {
+    "default": "0 for each box",
+    "dimension": {
+     "end": "3,n_proj_boxes",
+     "indexes": "i,n_proj_boxes",
+     "start": "1,1"
+    },
+    "info": "last point of the given box; ( 0 stands for the last point in the FFT grid ) BEWARE: irmax is a 2D array of the form: irmax(3, n_proj_boxes)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "irmin": {
+    "default": "1 for each box",
+    "dimension": {
+     "end": "3,n_proj_boxes",
+     "indexes": "i,n_proj_boxes",
+     "start": "1,1"
+    },
+    "info": "first point of the given box BEWARE: irmin is a 2D array of the form: irmin(3, n_proj_boxes)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "kresolveddos": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "if .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "lbinary_data": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "CURRENTLY DISABLED.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "lsym": {
+    "default": ".true.",
+    "dimension": null,
+    "info": "if .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "lwrite_overlaps": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "if .true., the overlap matrix of the atomic orbitals prior to orthogonalization is written to \"atomic_proj.xml\".",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "n_proj_boxes": {
+    "default": "1",
+    "dimension": null,
+    "info": "number of boxes where the local DOS is computed",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "ngauss": {
+    "default": "0",
+    "dimension": null,
+    "info": "Type of gaussian broadening: 0 ...",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "outdir": {
+    "default": "value of the ESPRESSO_TMPDIR environment variable if set; current directory ('./') otherwise",
+    "dimension": null,
+    "info": "directory containing the input data, i.e.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "pawproj": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "if .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "plotboxes": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "if .true., the boxes are written in output as xsf files with 3D datagrids, valued 1.0 inside the box volume and 0 outside (visualize them as isosurfaces with isovalue 0.5)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "prefix": {
+    "default": "'pwscf'",
+    "dimension": null,
+    "info": "prefix of input file produced by pw.x (wavefunctions are needed)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "tdosinboxes": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "if .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   }
+  }
+ },
+ "source": "PP/Doc/INPUT_PROJWFC.def",
+ "version": "7.5"
+}

@@ -1,0 +1,157 @@
+{
+ "cards": {},
+ "executable": "dynmat.x",
+ "namelists": {
+  "INPUT": {
+   "amass": {
+    "default": "amass is read from file fildyn",
+    "dimension": {
+     "end": "ntyp",
+     "start": "1"
+    },
+    "info": "mass for each atom type",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "asr": {
+    "default": "'no'",
+    "dimension": null,
+    "info": "Indicates the type of Acoustic Sum Rule imposed.",
+    "options": [
+     "'no'",
+     "'simple'",
+     "'crystal'",
+     "'one-dim'",
+     "'zero-dim'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "axis": {
+    "default": "3",
+    "dimension": null,
+    "info": "indicates the rotation axis for a 1D system (1=Ox, 2=Oy, 3=Oz)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "el_ph_nsig": {
+    "default": "",
+    "dimension": null,
+    "info": "The number of double-delta smearing values used in an electron-phonon coupling calculation.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "el_ph_sigma": {
+    "default": "",
+    "dimension": null,
+    "info": "The spacing of double-delta smearing values used in an electron-phonon coupling calculation.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "fildyn": {
+    "default": "'matdyn'",
+    "dimension": null,
+    "info": "input file containing the dynamical matrix",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "fileig": {
+    "default": "' '",
+    "dimension": null,
+    "info": "output file containing phonon frequencies and eigenvectors of the dynamical matrix (they are orthogonal)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "filmol": {
+    "default": "'dynmat.mold'",
+    "dimension": null,
+    "info": "as above, in a format suitable for molden",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "filout": {
+    "default": "'dynmat.out'",
+    "dimension": null,
+    "info": "output file containing phonon frequencies and normalized phonon displacements (i.e.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "filxsf": {
+    "default": "'dynmat.axsf'",
+    "dimension": null,
+    "info": "as above, in axsf format suitable for xcrysden",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "loto_2d": {
+    "default": "'.false.'",
+    "dimension": null,
+    "info": "set to .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "lperm": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "if .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "lplasma": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "if .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "q": {
+    "default": "q = (0,0,0)",
+    "dimension": {
+     "end": "3",
+     "start": "1"
+    },
+    "info": "calculate LO modes (add non-analytic terms) along the direction q (Cartesian axis)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "remove_interaction_blocks": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   }
+  }
+ },
+ "source": "PHonon/Doc/INPUT_DYNMAT.def",
+ "version": "7.5"
+}

@@ -1,0 +1,9 @@
+phonon dispersion on a q-grid (title line is required)
+&INPUTPH
+  prefix  = 'si'
+  outdir  = './tmp'
+  tr2_ph  = 1.0d-16
+  ldisp   = .true.
+  nq1 = 4, nq2 = 4, nq3 = 4      ! the k-mesh of the scf must be a multiple of it
+  fildyn  = 'si.dyn'             ! writes si.dyn0 (q list), si.dyn1, si.dyn2, ...
+/

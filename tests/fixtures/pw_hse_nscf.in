@@ -1,0 +1,21 @@
+&CONTROL
+  calculation = 'nscf'
+  prefix = 'si'
+/
+&SYSTEM
+  ibrav = 2, celldm(1) = 10.26
+  nat = 2, ntyp = 1
+  ecutwfc = 30.0
+  nbnd = 8
+  input_dft = 'hse'
+  nqx1 = 2, nqx2 = 2, nqx3 = 2
+/
+&ELECTRONS
+/
+ATOMIC_SPECIES
+  Si  28.086  Si.test-nc.UPF
+ATOMIC_POSITIONS (crystal)
+  Si 0.00 0.00 0.00
+  Si 0.25 0.25 0.25
+K_POINTS (automatic)
+  4 4 4 0 0 0

@@ -1,0 +1,27 @@
+! Charged 2D sheet or slab: 2D Coulomb cut-off along z (Sohier et al.).
+&CONTROL
+  calculation = 'scf'
+  prefix      = 'slab_q'
+  outdir      = './tmp'
+  pseudo_dir  = '{PSEUDO_DIR}'
+/
+&SYSTEM
+  ibrav = 0, nat = {NAT}, ntyp = {NTYP}
+  ecutwfc = {ECUTWFC}
+  tot_charge = {+1.0}            ! electrons removed (+) or added (-)
+  assume_isolated = '2D'         ! z must be the out-of-plane axis; the cell must be tall enough
+  ! alternatives: assume_isolated = 'esm' with esm_bc = 'bc1' | 'bc2' | 'bc3'
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+/
+ATOMIC_SPECIES
+  {species lines}
+CELL_PARAMETERS (angstrom)
+  {a1}
+  {a2}
+  0.0 0.0 {c}                    ! test two heights: results must not change
+ATOMIC_POSITIONS (angstrom)
+  {positions}
+K_POINTS (automatic)
+  {k1} {k2} 1 0 0 0

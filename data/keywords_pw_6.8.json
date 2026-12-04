@@ -1,0 +1,2146 @@
+{
+ "cards": {
+  "ADDITIONAL_K_POINTS": {
+   "flag_default": "tbipa",
+   "flags": [
+    "tpiba",
+    "crystal",
+    "gamma",
+    "tpiba_b",
+    "crystal_b",
+    "tpiba_c",
+    "crystal_c"
+   ],
+   "variables": [
+    "nks_add",
+    "k_x",
+    "k_y",
+    "k_z",
+    "wk_"
+   ]
+  },
+  "ATOMIC_FORCES": {
+   "flag_default": "",
+   "flags": [],
+   "variables": [
+    "X",
+    "fx",
+    "fy",
+    "fz"
+   ]
+  },
+  "ATOMIC_POSITIONS": {
+   "flag_default": "(DEPRECATED) alat",
+   "flags": [
+    "alat",
+    "bohr",
+    "angstrom",
+    "crystal",
+    "crystal_sg"
+   ],
+   "variables": [
+    "X",
+    "x",
+    "y",
+    "z",
+    "if_pos"
+   ]
+  },
+  "ATOMIC_SPECIES": {
+   "flag_default": "",
+   "flags": [],
+   "variables": [
+    "X",
+    "Mass_X",
+    "PseudoPot_X"
+   ]
+  },
+  "ATOMIC_VELOCITIES": {
+   "flag_default": "",
+   "flags": [
+    "a.u"
+   ],
+   "variables": [
+    "V",
+    "vx",
+    "vy",
+    "vz"
+   ]
+  },
+  "CELL_PARAMETERS": {
+   "flag_default": "",
+   "flags": [
+    "alat",
+    "bohr",
+    "angstrom"
+   ],
+   "variables": []
+  },
+  "CONSTRAINTS": {
+   "flag_default": "",
+   "flags": [],
+   "variables": [
+    "nconstr",
+    "constr_tol",
+    "constr_type",
+    "constr",
+    "constr_target"
+   ]
+  },
+  "K_POINTS": {
+   "flag_default": "tbipa",
+   "flags": [
+    "tpiba",
+    "automatic",
+    "crystal",
+    "gamma",
+    "tpiba_b",
+    "crystal_b",
+    "tpiba_c",
+    "crystal_c"
+   ],
+   "variables": [
+    "nks",
+    "xk_x",
+    "xk_y",
+    "xk_z",
+    "wk",
+    "nk1",
+    "nk2",
+    "nk3",
+    "sk1",
+    "sk2",
+    "sk3"
+   ]
+  },
+  "OCCUPATIONS": {
+   "flag_default": "",
+   "flags": [],
+   "variables": []
+  }
+ },
+ "executable": "pw.x",
+ "namelists": {
+  "CELL": {
+   "cell_dofree": {
+    "default": "'all'",
+    "dimension": null,
+    "info": "Select which of the cell parameters should be moved:",
+    "options": [
+     "'all'",
+     "'ibrav'",
+     "'x'",
+     "'y'",
+     "'z'",
+     "'xy'",
+     "'xz'",
+     "'yz'",
+     "'xyz'",
+     "'shape'",
+     "'volume'",
+     "'2Dxy'",
+     "'2Dshape'",
+     "'epitaxial_ab'",
+     "'epitaxial_ac'",
+     "'epitaxial_bc'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "cell_dynamics": {
+    "default": "",
+    "dimension": null,
+    "info": "Specify the type of dynamics for the cell.",
+    "options": [
+     "'none'",
+     "'sd'",
+     "'damp-pr'",
+     "'damp-w'",
+     "'bfgs'",
+     "'none'",
+     "'pr'",
+     "'w'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "cell_factor": {
+    "default": "2.0 for variable-cell calculations, 1.0 otherwise",
+    "dimension": null,
+    "info": "Used in the construction of the pseudopotential tables.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "press": {
+    "default": "0.D0",
+    "dimension": null,
+    "info": "Target pressure [KBar] in a variable-cell md or relaxation run.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "press_conv_thr": {
+    "default": "0.5D0 Kbar",
+    "dimension": null,
+    "info": "Convergence threshold on the pressure for variable cell relaxation ('vc-relax' : note that the other convergence thresholds for ionic relaxation apply as well).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "wmass": {
+    "default": "0.75*Tot_Mass/pi**2 for Parrinello-Rahman MD; 0.75*Tot_Mass/pi**2/Omega**(2/3) for Wentzcovitch MD",
+    "dimension": null,
+    "info": "Fictitious cell mass [amu] for variable-cell simulations (both 'vc-md' and 'vc-relax')",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   }
+  },
+  "CONTROL": {
+   "calculation": {
+    "default": "'scf'",
+    "dimension": null,
+    "info": "A string describing the task to be performed.",
+    "options": [
+     "'scf'",
+     "'nscf'",
+     "'bands'",
+     "'relax'",
+     "'md'",
+     "'vc-relax'",
+     "'vc-md'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "dipfield": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "If .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "disk_io": {
+    "default": "see below",
+    "dimension": null,
+    "info": "Specifies the amount of disk I/O activity: (only for binary files and xml data file in data directory; other files printed at each molecular dynamics / structural optimization step are not controlled by this option )",
+    "options": [
+     "'high'",
+     "'medium'",
+     "'low'",
+     "'nowf'",
+     "'none'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "dt": {
+    "default": "20.D0",
+    "dimension": null,
+    "info": "time step for molecular dynamics, in Rydberg atomic units (1 a.u.=4.8378 * 10^-17 s : beware, the CP code uses Hartree atomic units, half that much!!!)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "etot_conv_thr": {
+    "default": "1.0D-4",
+    "dimension": null,
+    "info": "Convergence threshold on total energy (a.u) for ionic minimization: the convergence criterion is satisfied when the total energy changes less than etot_conv_thr between two consecutive scf steps.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "forc_conv_thr": {
+    "default": "1.0D-3",
+    "dimension": null,
+    "info": "Convergence threshold on forces (a.u) for ionic minimization: the convergence criterion is satisfied when all components of all forces are smaller than forc_conv_thr.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "gate": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "In the case of charged cells ( tot_charge .ne.",
+    "options": [],
+    "see": "zgate, relaxz, block, block_1, block_2, block_height",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "gdir": {
+    "default": "",
+    "dimension": null,
+    "info": "For Berry phase calculation: direction of the k-point strings in reciprocal space.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "iprint": {
+    "default": "write only at convergence",
+    "dimension": null,
+    "info": "band energies are written every iprint iterations",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "lberry": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "If .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "lelfield": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "If .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "lfcp": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "If .TRUE.",
+    "options": [],
+    "see": "fcp_mu",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "lkpoint_dir": {
+    "default": "",
+    "dimension": null,
+    "info": "OBSOLETE - NO LONGER IMPLEMENTED",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "lorbm": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "If .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "max_seconds": {
+    "default": "1.D+7, or 150 days, i.e. no time limit",
+    "dimension": null,
+    "info": "Jobs stops after max_seconds CPU time.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "nberrycyc": {
+    "default": "1",
+    "dimension": null,
+    "info": "In the case of a finite electric field ( lelfield == .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nppstr": {
+    "default": "",
+    "dimension": null,
+    "info": "For Berry phase calculation: number of k-points to be calculated along each symmetry-reduced string.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nstep": {
+    "default": "1 if calculation == 'scf', 'nscf', 'bands'; 50 for the other cases",
+    "dimension": null,
+    "info": "number of molecular-dynamics or structural optimization steps performed in this run.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "outdir": {
+    "default": "value of the ESPRESSO_TMPDIR environment variable if set; current directory ('./') otherwise",
+    "dimension": null,
+    "info": "input, temporary, output files are found in this directory, see also wfcdir",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "prefix": {
+    "default": "'pwscf'",
+    "dimension": null,
+    "info": "prepended to input/output filenames: prefix.wfc, prefix.rho, etc.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "pseudo_dir": {
+    "default": "value of the $ESPRESSO_PSEUDO environment variable if set; '$HOME/espresso/pseudo/' otherwise",
+    "dimension": null,
+    "info": "directory containing pseudopotential files",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "restart_mode": {
+    "default": "'from_scratch'",
+    "dimension": null,
+    "info": "Available options are:",
+    "options": [
+     "'from_scratch'",
+     "'restart'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "tefield": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "If .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "title": {
+    "default": "' '",
+    "dimension": null,
+    "info": "reprinted on output.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "tprnfor": {
+    "default": "",
+    "dimension": null,
+    "info": "calculate forces.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "tstress": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "calculate stress.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "verbosity": {
+    "default": "'low'",
+    "dimension": null,
+    "info": "Currently two verbosity levels are implemented:",
+    "options": [
+     "'high'",
+     "'low'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "wf_collect": {
+    "default": "",
+    "dimension": null,
+    "info": "OBSOLETE - NO LONGER IMPLEMENTED",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "wfcdir": {
+    "default": "same as outdir",
+    "dimension": null,
+    "info": "This directory specifies where to store files generated by each processor (*.wfcN, *.igkN, etc.).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   }
+  },
+  "ELECTRONS": {
+   "adaptive_thr": {
+    "default": ".FALSE",
+    "dimension": null,
+    "info": "If .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "conv_thr": {
+    "default": "1.D-6",
+    "dimension": null,
+    "info": "Convergence threshold for selfconsistency: estimated energy error < conv_thr (note that conv_thr is extensive, like the total energy).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "conv_thr_init": {
+    "default": "1.D-3",
+    "dimension": null,
+    "info": "When adaptive_thr = .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "conv_thr_multi": {
+    "default": "1.D-1",
+    "dimension": null,
+    "info": "When adaptive_thr = .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "diago_cg_maxiter": {
+    "default": "",
+    "dimension": null,
+    "info": "For conjugate gradient diagonalization: max number of iterations",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "diago_david_ndim": {
+    "default": "2",
+    "dimension": null,
+    "info": "For Davidson diagonalization: dimension of workspace (number of wavefunction packets, at least 2 needed).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "diago_full_acc": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "If .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "diago_thr_init": {
+    "default": "",
+    "dimension": null,
+    "info": "Convergence threshold (ethr) for iterative diagonalization (the check is on eigenvalue convergence).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "diagonalization": {
+    "default": "'david'",
+    "dimension": null,
+    "info": "Available options are:",
+    "options": [
+     "'david'",
+     "'cg'",
+     "'ppcg'",
+     "'paro'",
+     "'ParO'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "efield": {
+    "default": "0.D0",
+    "dimension": null,
+    "info": "Amplitude of the finite electric field (in Ry a.u.; 1 a.u.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "efield_cart": {
+    "default": "(0.D0, 0.D0, 0.D0)",
+    "dimension": {
+     "end": "3",
+     "start": "1"
+    },
+    "info": "Finite electric field (in Ry a.u.=36.3609*10^10 V/m) in cartesian axis.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "efield_phase": {
+    "default": "'none'",
+    "dimension": null,
+    "info": "Available options are:",
+    "options": [
+     "'read'",
+     "'write'",
+     "'none'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "electron_maxstep": {
+    "default": "100",
+    "dimension": null,
+    "info": "maximum number of iterations in a scf step",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "mixing_beta": {
+    "default": "0.7D0",
+    "dimension": null,
+    "info": "mixing factor for self-consistency",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "mixing_fixed_ns": {
+    "default": "0",
+    "dimension": null,
+    "info": "For DFT+U : number of iterations with fixed ns ( ns is the atomic density appearing in the Hubbard term ).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "mixing_mode": {
+    "default": "'plain'",
+    "dimension": null,
+    "info": "Available options are:",
+    "options": [
+     "'plain'",
+     "'TF'",
+     "'local-TF'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "mixing_ndim": {
+    "default": "8",
+    "dimension": null,
+    "info": "number of iterations used in mixing scheme.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "real_space": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "If .true., exploit real-space localization to compute matrix elements for nonlocal projectors.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "scf_must_converge": {
+    "default": ".TRUE.",
+    "dimension": null,
+    "info": "If .false.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "startingpot": {
+    "default": "",
+    "dimension": null,
+    "info": "Available options are:",
+    "options": [
+     "'atomic'",
+     "'file'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "startingwfc": {
+    "default": "'atomic+random'",
+    "dimension": null,
+    "info": "Available options are:",
+    "options": [
+     "'atomic'",
+     "'atomic+random'",
+     "'random'",
+     "'file'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "tqr": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "If .true., use a real-space algorithm for augmentation charges of ultrasoft pseudopotentials and PAWsets.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   }
+  },
+  "FCP": {
+   "fcp_conv_thr": {
+    "default": "1.D-2",
+    "dimension": null,
+    "info": "Convergence threshold on force (eV) for FCP relaxation.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "fcp_delta_t": {
+    "default": "delta_t",
+    "dimension": null,
+    "info": "if fcp_temperature == 'rescale-T' : at each step the instantaneous temperature is multiplied by fcp_delta_t; this is done rescaling all the velocities.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "fcp_dynamics": {
+    "default": "",
+    "dimension": null,
+    "info": "Specify the type of dynamics for the Fictitious Charge Particle (FCP).",
+    "options": [
+     "'bfgs'",
+     "'newton'",
+     "'damp'",
+     "'lm'",
+     "'velocity-verlet'",
+     "'verlet'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "fcp_mass": {
+    "default": "5.D+6 / (xy area) for ESM only;",
+    "dimension": null,
+    "info": "Mass of the FCP.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "fcp_mu": {
+    "default": "",
+    "dimension": null,
+    "info": "The target Fermi energy (eV).",
+    "options": [],
+    "see": "",
+    "status": "REQUIRED",
+    "type": "REAL"
+   },
+   "fcp_ndiis": {
+    "default": "4",
+    "dimension": null,
+    "info": "Size of DIIS for FCP relaxation, used only if fcp_dynamics = 'newton'.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "fcp_nraise": {
+    "default": "nraise",
+    "dimension": null,
+    "info": "if fcp_temperature == 'reduce-T' : every fcp_nraise steps the instantaneous temperature is reduced by - fcp_delta_t (i.e.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "fcp_temperature": {
+    "default": "ion_temperature",
+    "dimension": null,
+    "info": "Available options are:",
+    "options": [
+     "'rescaling'",
+     "'rescale-v'",
+     "'rescale-T'",
+     "'reduce-T'",
+     "'berendsen'",
+     "'andersen'",
+     "'initial'",
+     "'not_controlled'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "fcp_tempw": {
+    "default": "tempw",
+    "dimension": null,
+    "info": "Starting temperature (Kelvin) in FCP dynamics runs target temperature for most thermostats.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "fcp_tolp": {
+    "default": "tolp",
+    "dimension": null,
+    "info": "Tolerance for velocity rescaling.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "fcp_velocity": {
+    "default": "determined by fcp_temperature",
+    "dimension": null,
+    "info": "Initial velocity of the FCP.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "freeze_all_atoms": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "If .TRUE., freeze all atoms to perform relaxation or dynamics only with FCP.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   }
+  },
+  "IONS": {
+   "bfgs_ndim": {
+    "default": "1",
+    "dimension": null,
+    "info": "Number of old forces and displacements vectors used in the PULAY mixing of the residual vectors obtained on the basis of the inverse hessian matrix given by the BFGS algorithm.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "delta_t": {
+    "default": "1.D0",
+    "dimension": null,
+    "info": "if ion_temperature == 'rescale-T' : at each step the instantaneous temperature is multiplied by delta_t; this is done rescaling all the velocities.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "ion_dynamics": {
+    "default": "",
+    "dimension": null,
+    "info": "Specify the type of ionic dynamics.",
+    "options": [
+     "'bfgs'",
+     "'damp'",
+     "'verlet'",
+     "'langevin'",
+     "'langevin-smc'",
+     "'bfgs'",
+     "'damp'",
+     "'beeman'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "ion_positions": {
+    "default": "'default'",
+    "dimension": null,
+    "info": "Available options are:",
+    "options": [
+     "'default'",
+     "'from_input'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "ion_temperature": {
+    "default": "'not_controlled'",
+    "dimension": null,
+    "info": "Available options are:",
+    "options": [
+     "'rescaling'",
+     "'rescale-v'",
+     "'rescale-T'",
+     "'reduce-T'",
+     "'berendsen'",
+     "'andersen'",
+     "'svr'",
+     "'initial'",
+     "'not_controlled'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "ion_velocities": {
+    "default": "'default'",
+    "dimension": null,
+    "info": "Initial ionic velocities.",
+    "options": [
+     "'default'",
+     "'from_input'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "nraise": {
+    "default": "1",
+    "dimension": null,
+    "info": "if ion_temperature == 'reduce-T' : every nraise steps the instantaneous temperature is reduced by - delta_t (i.e.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "pot_extrapolation": {
+    "default": "'atomic'",
+    "dimension": null,
+    "info": "Used to extrapolate the potential from preceding ionic steps.",
+    "options": [
+     "'none'",
+     "'atomic'",
+     "'first_order'",
+     "'second_order'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "refold_pos": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "This keyword applies only in the case of molecular dynamics or damped dynamics.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "remove_rigid_rot": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "This keyword is useful when simulating the dynamics and/or the thermodynamics of an isolated system.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "tempw": {
+    "default": "300.D0",
+    "dimension": null,
+    "info": "Starting temperature (Kelvin) in MD runs target temperature for most thermostats.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "tolp": {
+    "default": "100.D0",
+    "dimension": null,
+    "info": "Tolerance for velocity rescaling.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "trust_radius_ini": {
+    "default": "0.5D0",
+    "dimension": null,
+    "info": "Initial ionic displacement in the structural relaxation.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "trust_radius_max": {
+    "default": "0.8D0",
+    "dimension": null,
+    "info": "Maximum ionic displacement in the structural relaxation.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "trust_radius_min": {
+    "default": "1.D-3",
+    "dimension": null,
+    "info": "Minimum ionic displacement in the structural relaxation BFGS is reset when trust_radius < trust_radius_min.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "upscale": {
+    "default": "100.D0",
+    "dimension": null,
+    "info": "Max reduction factor for conv_thr during structural optimization conv_thr is automatically reduced when the relaxation approaches convergence so that forces are still accurate, but conv_thr will not be reduced to less that conv_thr / ups...",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "w_1": {
+    "default": "0.01D0",
+    "dimension": null,
+    "info": "",
+    "options": [],
+    "see": "w_2",
+    "status": "",
+    "type": "REAL"
+   },
+   "w_2": {
+    "default": "0.5D0",
+    "dimension": null,
+    "info": "Parameters used in line search based on the Wolfe conditions.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "wfc_extrapolation": {
+    "default": "'none'",
+    "dimension": null,
+    "info": "Used to extrapolate the wavefunctions from preceding ionic steps.",
+    "options": [
+     "'none'",
+     "'first_order'",
+     "'second_order'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   }
+  },
+  "SYSTEM": {
+   "A": {
+    "default": "",
+    "dimension": null,
+    "info": "Traditional crystallographic constants: a,b,c in ANGSTROM cosAB = cosine of the angle between axis a and b (gamma) cosAC = cosine of the angle between axis a and c (beta) cosBC = cosine of the angle between axis b and c (alpha) The axis ...",
+    "options": [],
+    "see": "ibrav",
+    "status": "",
+    "type": "REAL"
+   },
+   "B": {
+    "default": "",
+    "dimension": null,
+    "info": "Traditional crystallographic constants: a,b,c in ANGSTROM cosAB = cosine of the angle between axis a and b (gamma) cosAC = cosine of the angle between axis a and c (beta) cosBC = cosine of the angle between axis b and c (alpha) The axis ...",
+    "options": [],
+    "see": "ibrav",
+    "status": "",
+    "type": "REAL"
+   },
+   "C": {
+    "default": "",
+    "dimension": null,
+    "info": "Traditional crystallographic constants: a,b,c in ANGSTROM cosAB = cosine of the angle between axis a and b (gamma) cosAC = cosine of the angle between axis a and c (beta) cosBC = cosine of the angle between axis b and c (alpha) The axis ...",
+    "options": [],
+    "see": "ibrav",
+    "status": "",
+    "type": "REAL"
+   },
+   "Hubbard_J": {
+    "default": "0.D0 for all species",
+    "dimension": {
+     "end": "3,ntyp",
+     "indexes": "i,ityp",
+     "start": "1,1"
+    },
+    "info": "Hubbard_J(i,ityp): J parameters (eV) for species ityp, used in DFT+U calculations (only for lda_plus_u_kind=1) For p orbitals: J = Hubbard_J(1,ityp); For d orbitals: J = Hubbard_J(1,ityp), B = Hubbard_J(2,ityp); For f orbitals: J = Hubba...",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "Hubbard_J0": {
+    "default": "0.D0 for all species",
+    "dimension": {
+     "end": "ntype",
+     "start": "1"
+    },
+    "info": "Hubbard_J0(i): J0 parameter (eV) for species i, DFT+U+J calculation, see PRB 84, 115108 (2011) for details.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "Hubbard_U": {
+    "default": "0.D0 for all species",
+    "dimension": {
+     "end": "ntyp",
+     "start": "1"
+    },
+    "info": "Hubbard_U(i): U parameter (eV) for species i, DFT+U calculation",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "Hubbard_V": {
+    "default": "0.D0 for all elements",
+    "dimension": {
+     "end": "natx,27*natx,4",
+     "indexes": "na,nb,k",
+     "start": "1,1,1"
+    },
+    "info": "Hubbard_V(na,nb,k): V parameters (eV) between atoms na and nb, used in DFT+U+V calculations (only for lda_plus_u_kind=2).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "Hubbard_alpha": {
+    "default": "0.D0 for all species",
+    "dimension": {
+     "end": "ntyp",
+     "start": "1"
+    },
+    "info": "Hubbard_alpha(i) is the perturbation (on atom i, in eV) used to compute U (and V) with the linear-response method of Cococcioni and de Gironcoli, PRB 71, 035105 (2005) (only for lda_plus_u_kind=0 and 2).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "Hubbard_beta": {
+    "default": "0.D0 for all species",
+    "dimension": {
+     "end": "ntyp",
+     "start": "1"
+    },
+    "info": "Hubbard_beta(i) is the perturbation (on atom i, in eV) used to compute J0 with the linear-response method of Cococcioni and de Gironcoli, PRB 71, 035105 (2005) (only for lda_plus_u_kind=0 and 2).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "Hubbard_parameters": {
+    "default": "'input'",
+    "dimension": null,
+    "info": "Available choices:",
+    "options": [
+     "'input'",
+     "'file'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "U_projection_type": {
+    "default": "'atomic'",
+    "dimension": null,
+    "info": "Only active when lda_plus_U is .true., specifies the type of projector on localized orbital to be used in the DFT+U scheme.",
+    "options": [
+     "'atomic'",
+     "'ortho-atomic'",
+     "'norm-atomic'",
+     "'file'",
+     "'pseudo'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "ace": {
+    "default": "true",
+    "dimension": null,
+    "info": "Use Adaptively Compressed Exchange operator as in Lin Lin, J.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "angle1": {
+    "default": "",
+    "dimension": {
+     "end": "ntyp",
+     "start": "1"
+    },
+    "info": "The angle expressed in degrees between the initial magnetization and the z-axis.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "angle2": {
+    "default": "",
+    "dimension": {
+     "end": "ntyp",
+     "start": "1"
+    },
+    "info": "The angle expressed in degrees between the projection of the initial magnetization on x-y plane and the x-axis.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "assume_isolated": {
+    "default": "'none'",
+    "dimension": null,
+    "info": "Used to perform calculation assuming the system to be isolated (a molecule or a cluster in a 3D supercell).",
+    "options": [
+     "'none'",
+     "'makov-payne'",
+     "'m-p'",
+     "'mp'",
+     "'martyna-tuckerman'",
+     "'m-t'",
+     "'mt'",
+     "'esm'",
+     "'2D'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "block": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "used only if gate = .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "block_1": {
+    "default": "0.45",
+    "dimension": null,
+    "info": "used only if gate = .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "block_2": {
+    "default": "0.55",
+    "dimension": null,
+    "info": "used only if gate = .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "block_height": {
+    "default": "0.1",
+    "dimension": null,
+    "info": "used only if gate = .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "celldm": {
+    "default": "",
+    "dimension": {
+     "end": "6",
+     "start": "1"
+    },
+    "info": "Crystallographic constants - see the ibrav variable.",
+    "options": [],
+    "see": "ibrav",
+    "status": "",
+    "type": "REAL"
+   },
+   "constrained_magnetization": {
+    "default": "'none'",
+    "dimension": null,
+    "info": "Used to perform constrained calculations in magnetic systems.",
+    "options": [
+     "'none'",
+     "'total'",
+     "'atomic'",
+     "'total direction'",
+     "'atomic direction'"
+    ],
+    "see": "lambda, fixed_magnetization",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "cosAB": {
+    "default": "",
+    "dimension": null,
+    "info": "Traditional crystallographic constants: a,b,c in ANGSTROM cosAB = cosine of the angle between axis a and b (gamma) cosAC = cosine of the angle between axis a and c (beta) cosBC = cosine of the angle between axis b and c (alpha) The axis ...",
+    "options": [],
+    "see": "ibrav",
+    "status": "",
+    "type": "REAL"
+   },
+   "cosAC": {
+    "default": "",
+    "dimension": null,
+    "info": "Traditional crystallographic constants: a,b,c in ANGSTROM cosAB = cosine of the angle between axis a and b (gamma) cosAC = cosine of the angle between axis a and c (beta) cosBC = cosine of the angle between axis b and c (alpha) The axis ...",
+    "options": [],
+    "see": "ibrav",
+    "status": "",
+    "type": "REAL"
+   },
+   "cosBC": {
+    "default": "",
+    "dimension": null,
+    "info": "Traditional crystallographic constants: a,b,c in ANGSTROM cosAB = cosine of the angle between axis a and b (gamma) cosAC = cosine of the angle between axis a and c (beta) cosBC = cosine of the angle between axis b and c (alpha) The axis ...",
+    "options": [],
+    "see": "ibrav",
+    "status": "",
+    "type": "REAL"
+   },
+   "degauss": {
+    "default": "0.D0 Ry",
+    "dimension": null,
+    "info": "value of the gaussian spreading (Ry) for brillouin-zone integration in metals.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "dftd3_threebody": {
+    "default": "TRUE",
+    "dimension": null,
+    "info": "Turn three-body terms in Grimme-D3 on.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "dftd3_version": {
+    "default": "3",
+    "dimension": null,
+    "info": "Version of Grimme implementation of Grimme-D3:",
+    "options": [
+     "dftd3_version = 2",
+     "dftd3_version = 3",
+     "dftd3_version = 4",
+     "dftd3_version = 5",
+     "dftd3_version = 6"
+    ],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "eamp": {
+    "default": "0.001 a.u.",
+    "dimension": null,
+    "info": "Amplitude of the electric field, in ***Hartree*** a.u.; 1 a.u.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "ecfixed": {
+    "default": "0.0",
+    "dimension": null,
+    "info": "",
+    "options": [],
+    "see": "q2sigma",
+    "status": "",
+    "type": "REAL"
+   },
+   "ecutfock": {
+    "default": "ecutrho",
+    "dimension": null,
+    "info": "Kinetic energy cutoff (Ry) for the exact exchange operator in EXX type calculations.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "ecutrho": {
+    "default": "4 * ecutwfc",
+    "dimension": null,
+    "info": "Kinetic energy cutoff (Ry) for charge density and potential For norm-conserving pseudopotential you should stick to the default value, you can reduce it by a little but it will introduce noise especially on forces and stress.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "ecutvcut": {
+    "default": "0.0 Ry",
+    "dimension": null,
+    "info": "Reciprocal space cutoff for correcting Coulomb potential divergencies at small q vectors.",
+    "options": [],
+    "see": "exxdiv_treatment",
+    "status": "",
+    "type": "REAL"
+   },
+   "ecutwfc": {
+    "default": "",
+    "dimension": null,
+    "info": "kinetic energy cutoff (Ry) for wavefunctions",
+    "options": [],
+    "see": "",
+    "status": "REQUIRED",
+    "type": "REAL"
+   },
+   "edir": {
+    "default": "",
+    "dimension": null,
+    "info": "The direction of the electric field or dipole correction is parallel to the bg(:,edir) reciprocal lattice vector, so the potential is constant in planes defined by FFT grid points; edir = 1, 2 or 3.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "emaxpos": {
+    "default": "0.5D0",
+    "dimension": null,
+    "info": "Position of the maximum of the saw-like potential along crystal axis edir, within the unit cell (see below), 0 < emaxpos < 1 Used only if tefield is .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "ensemble_energies": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If ensemble_energies = .true., an ensemble of xc energies is calculated non-selfconsistently for perturbed exchange-enhancement factors and LDA vs.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "eopreg": {
+    "default": "0.1D0",
+    "dimension": null,
+    "info": "Zone in the unit cell where the saw-like potential decreases.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "esm_bc": {
+    "default": "'pbc'",
+    "dimension": null,
+    "info": "If assume_isolated = 'esm', determines the boundary conditions used for either side of the slab.",
+    "options": [
+     "'pbc'",
+     "'bc1'",
+     "'bc2'",
+     "'bc3'"
+    ],
+    "see": "assume_isolated",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "esm_efield": {
+    "default": "0.d0",
+    "dimension": null,
+    "info": "If assume_isolated = 'esm' and esm_bc = 'bc2', gives the magnitude of the electric field [Ry/a.u.] to be applied between semi-infinite ESM electrodes.",
+    "options": [],
+    "see": "assume_isolated",
+    "status": "",
+    "type": "REAL"
+   },
+   "esm_nfit": {
+    "default": "4",
+    "dimension": null,
+    "info": "If assume_isolated = 'esm', gives the number of z-grid points for the polynomial fit along the cell edge.",
+    "options": [],
+    "see": "assume_isolated",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "esm_w": {
+    "default": "0.d0",
+    "dimension": null,
+    "info": "If assume_isolated = 'esm', determines the position offset [in a.u.] of the start of the effective screening region, measured relative to the cell edge.",
+    "options": [],
+    "see": "assume_isolated",
+    "status": "",
+    "type": "REAL"
+   },
+   "exx_fraction": {
+    "default": "it depends on the specified functional",
+    "dimension": null,
+    "info": "Fraction of EXX for hybrid functional calculations.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "exxdiv_treatment": {
+    "default": "'gygi-baldereschi'",
+    "dimension": null,
+    "info": "Specific for EXX.",
+    "options": [
+     "'gygi-baldereschi'",
+     "'vcut_spherical'",
+     "'vcut_ws'",
+     "'none'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "fixed_magnetization": {
+    "default": "0.d0",
+    "dimension": {
+     "end": "3",
+     "start": "1"
+    },
+    "info": "total magnetization vector (x,y,z components) to be kept fixed when constrained_magnetization=='total'",
+    "options": [],
+    "see": "constrained_magnetization",
+    "status": "",
+    "type": "REAL"
+   },
+   "force_symmorphic": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "if (.TRUE.) force the symmetry group to be symmorphic by disabling symmetry operations having an associated fractionary translation",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "gcscf_beta": {
+    "default": "0.05D0",
+    "dimension": null,
+    "info": "Mixing factor for GC-SCF.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "gcscf_conv_thr": {
+    "default": "1.D-2",
+    "dimension": null,
+    "info": "Convergence threshold of Fermi energy (eV) for GC-SCF.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "gcscf_mu": {
+    "default": "",
+    "dimension": null,
+    "info": "The target Fermi energy (eV) of GC-SCF.",
+    "options": [],
+    "see": "",
+    "status": "REQUIRED",
+    "type": "REAL"
+   },
+   "ibrav": {
+    "default": "",
+    "dimension": null,
+    "info": "Bravais-lattice index.",
+    "options": [],
+    "see": "",
+    "status": "REQUIRED",
+    "type": "INTEGER"
+   },
+   "input_dft": {
+    "default": "read from pseudopotential files",
+    "dimension": null,
+    "info": "Exchange-correlation functional: eg 'PBE', 'BLYP' etc See Modules/funct.f90 for allowed values.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "lambda": {
+    "default": "1.d0",
+    "dimension": null,
+    "info": "parameter used for constrained_magnetization calculations N.B.: if the scf calculation does not converge, try to reduce lambda to obtain convergence, then restart the run with a larger lambda",
+    "options": [],
+    "see": "constrained_magnetization",
+    "status": "",
+    "type": "REAL"
+   },
+   "lda_plus_u": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "Specify lda_plus_u = .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "DFT+U (formerly known as LDA+U) currently works only for a few selected elements. Modify @tt Modules/set_hubbard_l.f90 and @tt PW/src/tabd.f90 if you plan to use DFT+U with an element that is not configured there.",
+    "type": "LOGICAL"
+   },
+   "lda_plus_u_kind": {
+    "default": "0",
+    "dimension": null,
+    "info": "Specifies the type of calculation:",
+    "options": [
+     "lda_plus_u_kind = 0",
+     "lda_plus_u_kind = 1",
+     "lda_plus_u_kind = 2"
+    ],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "lforcet": {
+    "default": "",
+    "dimension": null,
+    "info": "When starting a non collinear calculation using an existing density file from a collinear lsda calculation assumes previous density points in z direction and rotates it in the direction described by angle1 and angle2 variables for atomic...",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "lgcscf": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "If .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "localization_thr": {
+    "default": "0.0",
+    "dimension": null,
+    "info": "Overlap threshold over which the exchange integral over a pair of localized orbitals is included in the evaluation of EXX operator.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "london": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "",
+    "options": [],
+    "see": "",
+    "status": "OBSOLESCENT, same as vdw_corr='DFT-D'",
+    "type": "LOGICAL"
+   },
+   "london_c6": {
+    "default": "standard Grimme-D2 values",
+    "dimension": {
+     "end": "ntyp",
+     "start": "1"
+    },
+    "info": "atomic C6 coefficient of each atom type ( if not specified default values from S.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "london_rcut": {
+    "default": "200",
+    "dimension": null,
+    "info": "cutoff radius (a.u.) for dispersion interactions",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "london_rvdw": {
+    "default": "standard Grimme-D2 values",
+    "dimension": {
+     "end": "ntyp",
+     "start": "1"
+    },
+    "info": "atomic vdw radii of each atom type ( if not specified default values from S.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "london_s6": {
+    "default": "0.75",
+    "dimension": null,
+    "info": "global scaling parameter for DFT-D.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "lspinorb": {
+    "default": "",
+    "dimension": null,
+    "info": "if .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "nat": {
+    "default": "",
+    "dimension": null,
+    "info": "number of atoms in the unit cell (ALL atoms, except if space_group is set, in which case, INEQUIVALENT atoms)",
+    "options": [],
+    "see": "",
+    "status": "REQUIRED",
+    "type": "INTEGER"
+   },
+   "nbnd": {
+    "default": "for an insulator, nbnd = number of valence bands ( nbnd = # of electrons /2); for a metal, 20% more (minimum 4 more)",
+    "dimension": null,
+    "info": "Number of electronic states (bands) to be calculated.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "no_t_rev": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "if (.TRUE.) disable the usage of magnetic symmetry operations that consist in a rotation + time reversal.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "noinv": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "if (.TRUE.) disable the usage of k => -k symmetry (time reversal) in k-point generation",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "noncolin": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "if .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "nosym": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "if (.TRUE.) symmetry is not used.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "nosym_evc": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "if (.TRUE.) symmetry is not used, and k points are forced to have the symmetry of the Bravais lattice; an automatically generated Monkhorst-Pack grid will contain all points of the grid over the entire Brillouin Zone, plus the points rot...",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "nqx1": {
+    "default": "",
+    "dimension": null,
+    "info": "Three-dimensional mesh for q (k1-k2) sampling of the Fock operator (EXX).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nqx2": {
+    "default": "",
+    "dimension": null,
+    "info": "Three-dimensional mesh for q (k1-k2) sampling of the Fock operator (EXX).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nqx3": {
+    "default": "",
+    "dimension": null,
+    "info": "Three-dimensional mesh for q (k1-k2) sampling of the Fock operator (EXX).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nr1": {
+    "default": "",
+    "dimension": null,
+    "info": "Three-dimensional FFT mesh (hard grid) for charge density (and scf potential).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nr1s": {
+    "default": "",
+    "dimension": null,
+    "info": "Three-dimensional mesh for wavefunction FFT and for the smooth part of charge density ( smooth grid ).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nr2": {
+    "default": "",
+    "dimension": null,
+    "info": "Three-dimensional FFT mesh (hard grid) for charge density (and scf potential).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nr2s": {
+    "default": "",
+    "dimension": null,
+    "info": "Three-dimensional mesh for wavefunction FFT and for the smooth part of charge density ( smooth grid ).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nr3": {
+    "default": "",
+    "dimension": null,
+    "info": "Three-dimensional FFT mesh (hard grid) for charge density (and scf potential).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nr3s": {
+    "default": "",
+    "dimension": null,
+    "info": "Three-dimensional mesh for wavefunction FFT and for the smooth part of charge density ( smooth grid ).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nspin": {
+    "default": "1",
+    "dimension": null,
+    "info": "nspin = 1 : non-polarized calculation (default) nspin = 2 : spin-polarized calculation, LSDA (magnetization along z axis) nspin = 4 : spin-polarized calculation, noncollinear (magnetization in generic direction) DO NOT specify nspin in t...",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "ntyp": {
+    "default": "",
+    "dimension": null,
+    "info": "number of types of atoms in the unit cell",
+    "options": [],
+    "see": "",
+    "status": "REQUIRED",
+    "type": "INTEGER"
+   },
+   "occupations": {
+    "default": "",
+    "dimension": null,
+    "info": "Available options are:",
+    "options": [
+     "'smearing'",
+     "'tetrahedra'",
+     "'tetrahedra_lin'",
+     "'tetrahedra_opt'",
+     "'fixed'",
+     "'from_input'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "one_atom_occupations": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "This flag is used for isolated atoms ( nat=1) together with occupations='from_input'.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "origin_choice": {
+    "default": "1",
+    "dimension": null,
+    "info": "Used only for space groups that in the ITA allow the use of two different origins.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "q2sigma": {
+    "default": "0.1",
+    "dimension": null,
+    "info": "ecfixed, qcutz, q2sigma: parameters for modified functional to be used in variable-cell molecular dynamics (or in stress calculation).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "qcutz": {
+    "default": "0.0",
+    "dimension": null,
+    "info": "",
+    "options": [],
+    "see": "q2sigma",
+    "status": "",
+    "type": "REAL"
+   },
+   "relaxz": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "used only if gate = .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "report": {
+    "default": "-1",
+    "dimension": null,
+    "info": "determines when atomic magnetic moments are printed on output: report = 0 never report =-1 at the beginning of the scf and at convergence report = N as -1, plus every N scf iterations",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "rhombohedral": {
+    "default": ".TRUE.",
+    "dimension": null,
+    "info": "Used only for rhombohedral space groups.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "screening_parameter": {
+    "default": "0.106",
+    "dimension": null,
+    "info": "screening_parameter for HSE like hybrid functionals.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "smearing": {
+    "default": "'gaussian'",
+    "dimension": null,
+    "info": "Available options are:",
+    "options": [
+     "'gaussian'",
+     "'gauss'",
+     "'methfessel-paxton'",
+     "'m-p'",
+     "'mp'",
+     "'marzari-vanderbilt'",
+     "'cold'",
+     "'m-v'",
+     "'mv'",
+     "'fermi-dirac'",
+     "'f-d'",
+     "'fd'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "space_group": {
+    "default": "0",
+    "dimension": null,
+    "info": "The number of the space group of the crystal, as given in the International Tables of Crystallography A (ITA).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "starting_charge": {
+    "default": "0.0",
+    "dimension": {
+     "end": "ntyp",
+     "start": "1"
+    },
+    "info": "starting charge on atomic type 'i', to create starting potential with startingpot = 'atomic'.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "starting_magnetization": {
+    "default": "0",
+    "dimension": {
+     "end": "ntyp",
+     "start": "1"
+    },
+    "info": "Starting spin polarization on atomic type 'i' in a spin polarized (LSDA or noncollinear/spin-orbit) calculation.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "starting_ns_eigenvalue": {
+    "default": "-1.d0 that means NOT SET",
+    "dimension": {
+     "end": "2*lmax+1,nspin or npol,ntyp",
+     "indexes": "m,ispin,ityp",
+     "start": "1,1,1"
+    },
+    "info": "In the first iteration of an DFT+U run it overwrites the m-th eigenvalue of the ns occupation matrix for the ispin component of atomic species ityp.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "starting_spin_angle": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "In the spin-orbit case when domag=.TRUE., by default, the starting wavefunctions are initialized as in scalar relativistic noncollinear case without spin-orbit.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "tot_charge": {
+    "default": "0.0",
+    "dimension": null,
+    "info": "Total charge of the system.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "tot_magnetization": {
+    "default": "-1 [unspecified]",
+    "dimension": null,
+    "info": "Total majority spin charge - minority spin charge.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "ts_vdw_econv_thr": {
+    "default": "1.D-6",
+    "dimension": null,
+    "info": "Optional: controls the convergence of the vdW energy (and forces).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "ts_vdw_isolated": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "Optional: set it to .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "uniqueb": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "Used only for monoclinic lattices.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "use_all_frac": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "if (.FALSE.) force real-space FFT grids to be commensurate with fractionary translations of non-symmorphic symmetry operations, if present (e.g.: if a fractional translation (0,0,c/4) exists, the FFT dimension along the c axis must be mu...",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "vdw_corr": {
+    "default": "'none'",
+    "dimension": null,
+    "info": "Type of Van der Waals correction.",
+    "options": [
+     "'grimme-d2'",
+     "'Grimme-D2'",
+     "'DFT-D'",
+     "'dft-d'",
+     "'grimme-d3'",
+     "'Grimme-D3'",
+     "'DFT-D3'",
+     "'dft-d3'",
+     "'TS'",
+     "'ts'",
+     "'ts-vdw'",
+     "'ts-vdW'",
+     "'tkatchenko-scheffler'",
+     "'mbd_vdw'",
+     "'many-body dispersion'",
+     "'XDM'",
+     "'xdm'"
+    ],
+    "see": "london_s6, london_rcut, london_c6, london_rvdw, dftd3_version, dftd3_threebody, ts_vdw_econv_thr, ts_vdw_isolated, xdm_a1, xdm_a2, mbd_vdw",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "x_gamma_extrapolation": {
+    "default": ".true.",
+    "dimension": null,
+    "info": "Specific for EXX.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "xdm": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "",
+    "options": [],
+    "see": "",
+    "status": "OBSOLESCENT, same as vdw_corr='xdm'",
+    "type": "LOGICAL"
+   },
+   "xdm_a1": {
+    "default": "0.6836",
+    "dimension": null,
+    "info": "Damping function parameter a1 (adimensional).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "xdm_a2": {
+    "default": "1.5045",
+    "dimension": null,
+    "info": "Damping function parameter a2 (angstrom).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "zgate": {
+    "default": "0.5",
+    "dimension": null,
+    "info": "used only if gate = .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   }
+  }
+ },
+ "source": "PW/Doc/INPUT_PW.def",
+ "version": "6.8"
+}

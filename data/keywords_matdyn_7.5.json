@@ -1,0 +1,352 @@
+{
+ "cards": {
+  "ATOMICPOSITIONSPECS": {
+   "flag_default": "",
+   "flags": [],
+   "variables": [
+    "X",
+    "Y",
+    "Z",
+    "ityp"
+   ]
+  },
+  "QPOINTSSPECS": {
+   "flag_default": "",
+   "flags": [],
+   "variables": [
+    "nq",
+    "q_x",
+    "q_y",
+    "q_z",
+    "nptq"
+   ]
+  }
+ },
+ "executable": "matdyn.x",
+ "namelists": {
+  "INPUT": {
+   "amass": {
+    "default": "",
+    "dimension": {
+     "end": "ntyp",
+     "start": "1"
+    },
+    "info": "masses of atoms in the supercell (a.m.u.), one per atom type (default: use masses read from file @tt flfrc)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "asr": {
+    "default": "'no'",
+    "dimension": null,
+    "info": "Indicates the type of Acoustic Sum Rule imposed.",
+    "options": [
+     "'no'",
+     "'simple'",
+     "'crystal'",
+     "'all'",
+     "'one-dim'",
+     "'zero-dim'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "at": {
+    "default": "",
+    "dimension": {
+     "end": "3,3",
+     "indexes": "i,j",
+     "start": "1,1"
+    },
+    "info": "supercell lattice vectors - must form a superlattice of the original lattice (default: use original cell)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "degauss": {
+    "default": "",
+    "dimension": null,
+    "info": "DOS broadening in cm@sup -1 Default: 0 - meaning use tetrahedra",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "deltaE": {
+    "default": "",
+    "dimension": null,
+    "info": "energy step, in cm@sup -1, for DOS calculation: from min to max phonon energy (default: 1 cm@sup -1 if ndos, see below, is not specified)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "dos": {
+    "default": "",
+    "dimension": null,
+    "info": "if .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "eigen_similarity": {
+    "default": "",
+    "dimension": null,
+    "info": "use similarity of the displacements to order frequencies (default: @tt .false.) NB: You cannot use this option with the symmetry analysis of the modes.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "fd": {
+    "default": "",
+    "dimension": null,
+    "info": "if .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "fldos": {
+    "default": "",
+    "dimension": null,
+    "info": "output file for dos (default: @tt 'matdyn.dos') the dos is in states/cm@sup -1 plotted vs omega in cm(-1) and is normalised to 3*nat, i.e.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "fldyn": {
+    "default": "",
+    "dimension": null,
+    "info": "output file for dynamical matrix (default: ' ' i.e.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "fleig": {
+    "default": "",
+    "dimension": null,
+    "info": "output file for phonon eigenvectors (default: @tt 'matdyn.eig') The phonon eigenvectors are the eigenvectors of the dynamical matrix.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "flfrc": {
+    "default": "",
+    "dimension": null,
+    "info": "File produced by q2r containing force constants (needed) It is the same as in the input of q2r.x (+ the .xml extension if the dynamical matrices produced by ph.x were in xml format).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "flfrq": {
+    "default": "",
+    "dimension": null,
+    "info": "output file for frequencies (default: @tt 'matdyn.freq')",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "fltau": {
+    "default": "",
+    "dimension": null,
+    "info": "write atomic positions of the supercell to file @tt fltau (default: fltau = ' ', do not write)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "flvec": {
+    "default": "",
+    "dimension": null,
+    "info": "output file for normalized phonon displacements (default: @tt 'matdyn.modes').",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "huang": {
+    "default": "@tt .true.",
+    "dimension": null,
+    "info": "if .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "l1": {
+    "default": "",
+    "dimension": null,
+    "info": "supercell lattice vectors are original cell vectors times l1, l2, l3 respectively (default: 1, ignored if at specified)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "l2": {
+    "default": "",
+    "dimension": null,
+    "info": "supercell lattice vectors are original cell vectors times l1, l2, l3 respectively (default: 1, ignored if at specified)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "l3": {
+    "default": "",
+    "dimension": null,
+    "info": "supercell lattice vectors are original cell vectors times l1, l2, l3 respectively (default: 1, ignored if at specified)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "la2F": {
+    "default": "",
+    "dimension": null,
+    "info": "if .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "loto_2d": {
+    "default": "",
+    "dimension": null,
+    "info": "set to .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "loto_disable": {
+    "default": "",
+    "dimension": null,
+    "info": "if .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "na_ifc": {
+    "default": "",
+    "dimension": null,
+    "info": "add non analitic contributions to the interatomic force constants if finite displacement method is used (as in Wang et al.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "ndos": {
+    "default": "",
+    "dimension": null,
+    "info": "number of energy steps for DOS calculations (default: calculated from deltaE if not specified)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nk1": {
+    "default": "",
+    "dimension": null,
+    "info": "uniform q-point grid for DOS calculation (includes q=0) (must be specified if dos = .true., ignored otherwise)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nk2": {
+    "default": "",
+    "dimension": null,
+    "info": "uniform q-point grid for DOS calculation (includes q=0) (must be specified if dos = .true., ignored otherwise)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nk3": {
+    "default": "",
+    "dimension": null,
+    "info": "uniform q-point grid for DOS calculation (includes q=0) (must be specified if dos = .true., ignored otherwise)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nosym": {
+    "default": "",
+    "dimension": null,
+    "info": "if .true., no symmetry and no time reversal are imposed",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "ntyp": {
+    "default": "",
+    "dimension": null,
+    "info": "number of atom types in the supercell (default: ntyp of the original cell)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "q_in_band_form": {
+    "default": "",
+    "dimension": null,
+    "info": "if .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "q_in_cryst_coord": {
+    "default": "",
+    "dimension": null,
+    "info": "if .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "read_lr": {
+    "default": "@tt .false.",
+    "dimension": null,
+    "info": "if .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "readtau": {
+    "default": "",
+    "dimension": null,
+    "info": "read atomic positions of the supercell from input (used to specify different masses) (default: @tt .false.)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "write_frc": {
+    "default": "@tt .false.",
+    "dimension": null,
+    "info": "if .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   }
+  }
+ },
+ "source": "PHonon/Doc/INPUT_MATDYN.def",
+ "version": "7.5"
+}

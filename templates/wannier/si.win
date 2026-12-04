@@ -1,0 +1,35 @@
+num_bands = 12
+num_wann  = 8                    ! sp3 on each Si: 4 + 4
+
+dis_win_max  = 17.0              ! eV, outer window
+dis_froz_max = 6.5               ! eV, inner (frozen) window: keep below the entangled region
+dis_num_iter = 200
+num_iter     = 200
+
+begin projections
+Si: sp3
+end projections
+! or, with no projections block: auto_projections = .true. and scdm_proj in si.pw2wan
+
+begin unit_cell_cart
+bohr
+-5.13 0.00 5.13
+ 0.00 5.13 5.13
+-5.13 5.13 0.00
+end unit_cell_cart
+
+begin atoms_frac
+Si 0.00 0.00 0.00
+Si 0.25 0.25 0.25
+end atoms_frac
+
+bands_plot = .true.
+begin kpoint_path
+L 0.5 0.5 0.5  G 0.0 0.0 0.0
+G 0.0 0.0 0.0  X 0.5 0.0 0.5
+end kpoint_path
+
+mp_grid = 4 4 4
+begin kpoints
+{paste the list from: kmesh.pl 4 4 4 wannier}
+end kpoints

@@ -1,0 +1,24 @@
+&CONTROL
+  calculation = 'nscf'
+  prefix      = 'si'
+  outdir      = './tmp'
+  pseudo_dir  = '{PSEUDO_DIR}'
+/
+&SYSTEM
+  ibrav = 2, celldm(1) = 10.26, nat = 2, ntyp = 1
+  ecutwfc = 30.0
+  nbnd    = 12                   ! must equal num_bands (+ exclude_bands) in si.win
+  nosym   = .true.
+  noinv   = .true.
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  diago_full_acc = .true.
+/
+ATOMIC_SPECIES
+  Si  28.086  {Si_UPF}
+ATOMIC_POSITIONS (crystal)
+  Si  0.00  0.00  0.00
+  Si  0.25  0.25  0.25
+K_POINTS (crystal)
+  {paste the 64-point list from: kmesh.pl 4 4 4}

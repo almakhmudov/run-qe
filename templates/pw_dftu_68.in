@@ -1,0 +1,34 @@
+! DFT+U, QE 6.x syntax (stops QE 7.1 and later). For 7.x use pw_dftu_7x.in.
+&CONTROL
+  calculation = 'scf'
+  prefix      = 'mno'
+  outdir      = './tmp'
+  pseudo_dir  = '{PSEUDO_DIR}'
+/
+&SYSTEM
+  ibrav = 0, nat = 4, ntyp = 3
+  ecutwfc = 45.0, ecutrho = 360.0
+  nspin = 2
+  starting_magnetization(1) =  0.5
+  starting_magnetization(2) = -0.5
+  occupations = 'smearing', smearing = 'gaussian', degauss = 0.005
+  lda_plus_u = .true.
+  lda_plus_u_kind = 0              ! 0 = Dudarev simplified; 1 = Liechtenstein (U and J); 2 = U+V
+  U_projection_type = 'ortho-atomic'
+  Hubbard_U(1) = 4.0               ! eV, by species index
+  Hubbard_U(2) = 4.0
+/
+&ELECTRONS
+  conv_thr = 1.0d-9
+  mixing_beta = 0.3
+/
+ATOMIC_SPECIES
+  Mn1  54.938  {Mn_UPF}
+  Mn2  54.938  {Mn_UPF}
+  O    15.999  {O_UPF}
+CELL_PARAMETERS (angstrom)
+  {AFM rhombohedral cell, 3 lines}
+ATOMIC_POSITIONS (crystal)
+  {4 lines: Mn1, Mn2, O, O}
+K_POINTS (automatic)
+  4 4 4 0 0 0

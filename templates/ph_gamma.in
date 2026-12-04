@@ -1,0 +1,10 @@
+phonons at Gamma (title line is required)
+&INPUTPH
+  prefix  = 'si'
+  outdir  = './tmp'
+  tr2_ph  = 1.0d-16
+  fildyn  = 'si.dynG'
+  epsil   = .true.               ! dielectric tensor and Born charges (insulators only)
+  ! lraman = .true.              ! Raman tensor: NC PPs, insulators, no noncolin
+/
+0.0 0.0 0.0

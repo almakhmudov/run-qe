@@ -1,0 +1,79 @@
+{
+ "cards": {
+  "FILESPECS": {
+   "flag_default": "",
+   "flags": [],
+   "variables": [
+    "nfile",
+    "file"
+   ]
+  },
+  "_LINES_": {
+   "flag_default": "",
+   "flags": [],
+   "variables": [
+    "nr1",
+    "nr2",
+    "nr3"
+   ]
+  }
+ },
+ "executable": "q2r.x",
+ "namelists": {
+  "INPUT": {
+   "fildyn": {
+    "default": "",
+    "dimension": null,
+    "info": "Input file name (must be specified).",
+    "options": [],
+    "see": "",
+    "status": "REQUIRED",
+    "type": "CHARACTER"
+   },
+   "flfrc": {
+    "default": "",
+    "dimension": null,
+    "info": "Output file containing the IFC in real space (must be specified)",
+    "options": [],
+    "see": "",
+    "status": "REQUIRED",
+    "type": "CHARACTER"
+   },
+   "loto_2d": {
+    "default": "",
+    "dimension": null,
+    "info": "set to .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "write_lr": {
+    "default": "@tt .false.",
+    "dimension": null,
+    "info": "set to .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "zasr": {
+    "default": "'no'",
+    "dimension": null,
+    "info": "Indicates the type of Acoustic Sum Rules used for the Born effective charges.",
+    "options": [
+     "'no'",
+     "'simple'",
+     "'crystal'",
+     "'one-dim'",
+     "'zero-dim'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   }
+  }
+ },
+ "source": "PHonon/Doc/INPUT_Q2R.def",
+ "version": "7.5"
+}

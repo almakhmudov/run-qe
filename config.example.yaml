@@ -1,0 +1,51 @@
+# run-qe site configuration (copy to config.yaml, or point RUN_QE_CONFIG at it).
+# Nothing here is required; every value can also be given on the command line
+# of scripts/make_slurm.py, which wins over this file. Leave out what your
+# site does not need. Do not commit a filled-in copy with account names.
+
+site:
+  # How MPI programs are launched inside a job: srun | mpirun | mpiexec | none
+  launcher: srun
+  srun_flags: ""            # e.g. "--cpu-bind=cores" or "--mpi=pmix"
+  mpirun_flags: ""          # e.g. "--bind-to core"
+  module_purge: true
+  modules:                  # loaded in this order
+    - quantum-espresso/7.5
+  setup_lines:              # raw shell lines run before the modules, e.g. conda activate
+    - "# source /path/to/env.sh"
+
+slurm:
+  partition: ""             # ask your site; no default is assumed
+  account: ""
+  qos: ""
+  time: "04:00:00"
+  nodes: 1
+  ntasks_per_node: 32
+  cpus_per_task: 1          # > 1 only with an OpenMP-enabled QE build
+  mem: ""                   # e.g. "0" for all memory of the node, or "120G"
+  exclusive: false
+  hint_nomultithread: true
+  signal_minutes: 10        # USR1 this many minutes before the limit: clean stop via prefix.EXIT
+  array_throttle: 4         # at most this many array tasks at once
+  extra_directives: []      # e.g. ["--constraint=cpu"]
+
+qe:
+  version: "7.5"            # 6.8 or 7.5: selects the keyword tables
+  bin_dir: ""               # directory with pw.x, ph.x, ...; empty = take pw.x from PATH
+  wannier90_bin: ""         # directory with wannier90.x if not next to pw.x
+  pseudo_dir: ""            # exported as ESPRESSO_PSEUDO
+  tmpdir: ""                # exported as ESPRESSO_TMPDIR (fast scratch, never shared by two jobs)
+
+parallel:                   # default QE command-line parallelisation
+  npool: 1                  # -nk: divisor of the number of k-points; multiplies memory
+  ndiag: 0                  # -nd: square number; only for several hundred bands or more
+  ntg: 1                    # -nt: task groups, when ranks per pool exceed nr3
+  nimage: 1                 # -ni: images (neb.x, ph.x)
+
+ase:                        # route via ASE / ase-cli-tools
+  cli: ase-cli-tools        # name of the CLI on PATH
+  pw_command: ""            # e.g. "srun pw.x -nk 4" (ASE appends -in espresso.pwi)
+
+pseudopotentials:
+  library: ""               # e.g. SSSP-1.3.0-PBE-efficiency
+  cutoffs_json: ""          # path to the library's cutoffs json (cutoff_wfc / cutoff_rho)

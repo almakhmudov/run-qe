@@ -1,0 +1,17 @@
+<UPF version="2.0.1">
+  <PP_INFO>
+    Test header written for run-qe unit tests; not a usable pseudopotential.
+    Suggested minimum cutoff for wavefunctions:  24. Ry
+    Suggested minimum cutoff for charge density:  96. Ry
+  </PP_INFO>
+  <PP_HEADER
+    generated="run-qe test" author="run-qe" date="2026"
+    element="Si" pseudo_type="NC" relativistic="scalar"
+    is_ultrasoft="F" is_paw="F" is_coulomb="F" has_so="F" has_wfc="F"
+    has_gipaw="F" core_correction="T" functional="PBE"
+    z_valence="4.0" l_max="1" mesh_size="10" number_of_wfc="2" number_of_proj="4"/>
+  <PP_PSWFC>
+    <PP_CHI.1 type="real" size="10" columns="4" label="3S" l="0"/>
+    <PP_CHI.2 type="real" size="10" columns="4" label="3P" l="1"/>
+  </PP_PSWFC>
+</UPF>

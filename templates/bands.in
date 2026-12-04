@@ -1,0 +1,6 @@
+&BANDS
+  prefix  = 'si'
+  outdir  = './tmp'
+  filband = 'si.bands.dat'     ! then plotband.x or read si.bands.dat.gnu
+  lsym    = .false.            ! .true. classifies bands by irreps (fails for some cases)
+/

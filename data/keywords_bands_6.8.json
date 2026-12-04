@@ -1,0 +1,121 @@
+{
+ "cards": {},
+ "executable": "bands.x",
+ "namelists": {
+  "BANDS": {
+   "filband": {
+    "default": "'bands.out'",
+    "dimension": null,
+    "info": "file name for band output (to be read by \"plotband.x\")",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "filp": {
+    "default": "'p_avg.dat'",
+    "dimension": null,
+    "info": "If lp is set to .true., file name for matrix elements of p",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "firstk": {
+    "default": "",
+    "dimension": null,
+    "info": "if lsym=.true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "lastk": {
+    "default": "",
+    "dimension": null,
+    "info": "if lsym=.true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "lp": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "lsigma": {
+    "default": "",
+    "dimension": {
+     "end": "3",
+     "start": "1"
+    },
+    "info": "If true computes expectation values of the spin operator on the spinor wave-functions (only in the noncollinear case), writes them to a file \"filband\".i, i=1,2,3",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "lsym": {
+    "default": ".true.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "no_overlap": {
+    "default": ".true.",
+    "dimension": null,
+    "info": "If .false., and if lsym is .false., writes the eigenvalues in the order that maximises overlap with the neighbor k-points",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "outdir": {
+    "default": "value of the ESPRESSO_TMPDIR environment variable if set; current directory ('./') otherwise",
+    "dimension": null,
+    "info": "directory containing the input data, i.e.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "plot_2d": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "prefix": {
+    "default": "'pwscf'",
+    "dimension": null,
+    "info": "prefix of files saved by program pw.x",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "spin_component": {
+    "default": "",
+    "dimension": null,
+    "info": "In the lsda case select: 1 = spin-up 2 = spin-down",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   }
+  }
+ },
+ "source": "PP/Doc/INPUT_BANDS.def",
+ "version": "6.8"
+}

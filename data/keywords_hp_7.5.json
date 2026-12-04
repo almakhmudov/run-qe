@@ -1,0 +1,291 @@
+{
+ "cards": {},
+ "executable": "hp.x",
+ "namelists": {
+  "INPUTHP": {
+   "alpha_mix": {
+    "default": "alpha_mix(1)=0.3",
+    "dimension": {
+     "declared": "(i)"
+    },
+    "info": "Mixing parameter (for the i-th iteration) for updating the response SCF potential using the modified Broyden method.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "compute_hp": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If it is set to .true.",
+    "options": [],
+    "see": "perturb_only_atom",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "conv_thr_chi": {
+    "default": "1.D-5",
+    "dimension": null,
+    "info": "Convergence threshold for the response function chi, which is defined as a trace of the response occupation matrix.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "determine_num_pert_only": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "find_atpert",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "determine_q_mesh_only": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "perturb_only_atom",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "dist_thr": {
+    "default": "6.D-4",
+    "dimension": null,
+    "info": "Threshold (in Bohr) for comparing inter-atomic distances when reconstructing the missing elements of the response susceptibility in the post-processing step.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "docc_thr": {
+    "default": "5.D-5",
+    "dimension": null,
+    "info": "Threshold for a comparison of unperturbed occupations which is needed for the selection of atoms which must be perturbed.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "equiv_type": {
+    "default": "equiv_type(i) = 0",
+    "dimension": {
+     "end": "ntyp",
+     "start": "1"
+    },
+    "info": "equiv_type(i), where i runs over types of atoms.",
+    "options": [],
+    "see": "skip_type",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "ethr_nscf": {
+    "default": "1.D-11",
+    "dimension": null,
+    "info": "Threshold for the convergence of eigenvalues during the iterative diagonalization of the Hamiltonian in the non-self-consistent-field (NSCF) calculation at k and k+q points.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "find_atpert": {
+    "default": "1",
+    "dimension": null,
+    "info": "Method for searching of atoms which must be perturbed.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "iverbosity": {
+    "default": "1",
+    "dimension": null,
+    "info": "= 1 : minimal output = 2 : as above + symmetry matrices, final response matrices chi0 and chi1 and their inverse matrices, full U matrix = 3 : as above + various detailed info about the NSCF calculation at k and k+q = 4 : as above + resp...",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "last_q": {
+    "default": "number of q points",
+    "dimension": null,
+    "info": "Computes only the q points from start_q to last_q.",
+    "options": [],
+    "see": "start_q, sum_pertq",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "lmin": {
+    "default": "2",
+    "dimension": null,
+    "info": "Minimum value of the orbital quantum number of the Hubbard atoms starting from which (and up to the maximum l in the system) Hubbard V will be written to the file parameters.out.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "max_seconds": {
+    "default": "1.d7",
+    "dimension": null,
+    "info": "Maximum allowed run time before the job stops smoothly.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "niter_max": {
+    "default": "100",
+    "dimension": null,
+    "info": "Maximum number of iterations in the iterative solution of the linear-response Kohn-Sham equations.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nmix": {
+    "default": "4",
+    "dimension": null,
+    "info": "Number of iterations used in potential mixing using the modified Broyden method.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "no_metq0": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "nq1": {
+    "default": "1,1,1",
+    "dimension": null,
+    "info": "Parameters of the Monkhorst-Pack grid (no offset).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nq2": {
+    "default": "1,1,1",
+    "dimension": null,
+    "info": "Parameters of the Monkhorst-Pack grid (no offset).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nq3": {
+    "default": "1,1,1",
+    "dimension": null,
+    "info": "Parameters of the Monkhorst-Pack grid (no offset).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "num_neigh": {
+    "default": "6",
+    "dimension": null,
+    "info": "Number of nearest neighbors of every Hubbard atom which will be considered when writting Hubbard V parameters to the file parameters.out, which can be used in the subsequent DFT+U+V calculation.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "outdir": {
+    "default": "value of the @tt ESPRESSO_TMPDIR environment variable if set; current directory ('./') otherwise",
+    "dimension": null,
+    "info": "Directory containing input, output, and scratch files; must be the same as specified in the calculation of the unperturbed system.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "perturb_only_atom": {
+    "default": "perturb_only_atom(i) = .false.",
+    "dimension": {
+     "end": "ntyp",
+     "start": "1"
+    },
+    "info": "If perturb_only_atom(i)=.true.",
+    "options": [],
+    "see": "compute_hp",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "prefix": {
+    "default": "'pwscf'",
+    "dimension": null,
+    "info": "Prepended to input/output filenames; must be the same used in the calculation of unperturbed system.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "rmax": {
+    "default": "100.D0",
+    "dimension": null,
+    "info": "Maximum distance (in Bohr) between two atoms to search neighbors (used only at the postprocessing step for DFT+U+V).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "skip_equivalence_q": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "skip_type": {
+    "default": "skip_type(i) = .false.",
+    "dimension": {
+     "end": "ntyp",
+     "start": "1"
+    },
+    "info": "skip_type(i), where i runs over types of atoms.",
+    "options": [],
+    "see": "equiv_type",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "start_q": {
+    "default": "1",
+    "dimension": null,
+    "info": "Computes only the q points from start_q to last_q.",
+    "options": [],
+    "see": "last_q, sum_pertq",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "sum_pertq": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If it is set to .true.",
+    "options": [],
+    "see": "start_q, last_q, perturb_only_atom",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "thresh_init": {
+    "default": "1.D-14",
+    "dimension": null,
+    "info": "Initial threshold for the solution of the linear system (first iteration).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   }
+  }
+ },
+ "source": "HP/Doc/INPUT_HP.def",
+ "version": "7.5"
+}

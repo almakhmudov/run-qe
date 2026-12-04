@@ -1,0 +1,207 @@
+{
+ "cards": {
+  "CLIMBING_IMAGES": {
+   "flag_default": "",
+   "flags": [],
+   "variables": []
+  }
+ },
+ "executable": "neb.x",
+ "namelists": {
+  "PATH": {
+   "CI_scheme": {
+    "default": "'no-CI'",
+    "dimension": null,
+    "info": "Specify the type of Climbing Image scheme:",
+    "options": [
+     "'no-CI'",
+     "'auto'",
+     "'manual'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "ds": {
+    "default": "1.D0",
+    "dimension": null,
+    "info": "Optimisation step length ( Hartree atomic units ).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "fcp_mu": {
+    "default": "0.d0",
+    "dimension": null,
+    "info": "If lfcp == .TRUE., gives the target Fermi energy [eV].",
+    "options": [],
+    "see": "lfcp",
+    "status": "",
+    "type": "REAL"
+   },
+   "fcp_scheme": {
+    "default": "'lm'",
+    "dimension": null,
+    "info": "Specify the type of optimization scheme for FCP:",
+    "options": [
+     "'lm'",
+     "'newton'",
+     "'coupled'"
+    ],
+    "see": "lfcp",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "fcp_thr": {
+    "default": "0.01D0 V",
+    "dimension": null,
+    "info": "The simulation stops when the error ( the maximum of the force acting on the FCP in V ) is less than fcp_thr.",
+    "options": [],
+    "see": "lfcp",
+    "status": "",
+    "type": "REAL"
+   },
+   "first_last_opt": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "Also the first and the last configurations are optimized \"on the fly\" (these images do not feel the effect of the springs).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "k_max": {
+    "default": "0.1D0 Hartree atomic units",
+    "dimension": null,
+    "info": "Set them to use a Variable Elastic Constants scheme elastic constants are in the range [ k_min, k_max ] this is useful to rise the resolution around the saddle point.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "k_min": {
+    "default": "0.1D0 Hartree atomic units",
+    "dimension": null,
+    "info": "Set them to use a Variable Elastic Constants scheme elastic constants are in the range [ k_min, k_max ] this is useful to rise the resolution around the saddle point.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "lfcp": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "If .TRUE.",
+    "options": [],
+    "see": "fcp_mu",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "minimum_image": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "Assume a \"minimum image criterion\" to build the path.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "nstep_path": {
+    "default": "1",
+    "dimension": null,
+    "info": "number of ionic + electronic steps",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "num_of_images": {
+    "default": "0",
+    "dimension": null,
+    "info": "Number of points used to discretize the path (it must be larger than 3).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "opt_scheme": {
+    "default": "'quick-min'",
+    "dimension": null,
+    "info": "Specify the type of optimization scheme:",
+    "options": [
+     "'sd'",
+     "'broyden'",
+     "'broyden2'",
+     "'quick-min'",
+     "'langevin'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "path_thr": {
+    "default": "0.05D0 eV / Angstrom",
+    "dimension": null,
+    "info": "The simulation stops when the error ( the norm of the force orthogonal to the path in eV/A ) is less than path_thr.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "restart_mode": {
+    "default": "'from_scratch'",
+    "dimension": null,
+    "info": "Options are:",
+    "options": [
+     "'from_scratch'",
+     "'restart'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "string_method": {
+    "default": "'neb'",
+    "dimension": null,
+    "info": "A string describing the task to be performed.",
+    "options": [
+     "'neb'",
+     "'smd'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "temp_req": {
+    "default": "0.D0 Kelvin",
+    "dimension": null,
+    "info": "Temperature used for the langevin dynamics of the string.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "use_freezing": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "If.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "use_masses": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "If.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   }
+  }
+ },
+ "source": "NEB/Doc/INPUT_NEB.def",
+ "version": "6.8"
+}

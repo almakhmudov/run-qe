@@ -1,0 +1,7 @@
+&PROJWFC
+  prefix  = 'si'
+  outdir  = './tmp'
+  filpdos = 'si.pdos'
+  DeltaE  = 0.01
+  ! degauss = 0.01             ! Ry, broadening when the nscf did not use tetrahedra
+/

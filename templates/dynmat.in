@@ -1,0 +1,6 @@
+&INPUT
+  fildyn = 'si.dynG'
+  asr    = 'crystal'
+  ! lraman = .true.              ! if ph.x computed the Raman tensor
+  filout = 'si.dynG.modes'
+/

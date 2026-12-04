@@ -1,0 +1,319 @@
+{
+ "cards": {},
+ "executable": "pw2wannier90.x",
+ "namelists": {
+  "INPUTPP": {
+   "atom_proj": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "Set to .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "atom_proj_dir": {
+    "default": "",
+    "dimension": null,
+    "info": "Set to the directory containing the external pseudo-atomic wavefunctions.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "atom_proj_exclude": {
+    "default": "empty",
+    "dimension": {
+     "end": "n_exclude_proj",
+     "start": "1"
+    },
+    "info": "Set to the index of the pseudo-atomic wavefunctions to be excluded from the initial projection.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "atom_proj_ext": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "Set to .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "atom_proj_ortho": {
+    "default": ".TRUE.",
+    "dimension": null,
+    "info": "Set to .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "irr_bz": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "Set to .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "outdir": {
+    "default": "value of the @tt ESPRESSO_TMPDIR environment variable if set; current directory ('./') otherwise",
+    "dimension": null,
+    "info": "directory containing the input data, i.e.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "prefix": {
+    "default": "",
+    "dimension": null,
+    "info": "prefix of files saved by program pw.x",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "read_sym": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "Set to .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "reduce_unk": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "if .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "reduce_unk_factor": {
+    "default": "1 if reduce_unk = .FALSE., 2 if reduce_unk = .TRUE.",
+    "dimension": null,
+    "info": "The reduction factor per direction for reduce_unk.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "sHu_formatted": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "Set to .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "sIu_formatted": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "Set to .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "scdm_entanglement": {
+    "default": "'isolated'",
+    "dimension": null,
+    "info": "'isolated': use SCDM for isolated bands.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "STRING"
+   },
+   "scdm_mu": {
+    "default": "",
+    "dimension": null,
+    "info": "Set to the chemical potential for the SCDM occupation.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "scdm_proj": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "Set to .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "scdm_sigma": {
+    "default": "",
+    "dimension": null,
+    "info": "Set to the smearing for the SCDM occupation.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "seedname": {
+    "default": "'wannier'",
+    "dimension": null,
+    "info": "Seedname for the wannier90 calculation.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "STRING"
+   },
+   "spin_component": {
+    "default": "'none'",
+    "dimension": null,
+    "info": "Spin component.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "STRING"
+   },
+   "spn_formatted": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "Set to .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "uHu_formatted": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "Set to .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "uIu_formatted": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "Set to .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "wan_mode": {
+    "default": "'standalone'",
+    "dimension": null,
+    "info": "'standalone': for standalone execution of wannier90 'library': for wannier90 library mode",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "STRING"
+   },
+   "write_amn": {
+    "default": ".TRUE.",
+    "dimension": null,
+    "info": "Set to .false.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "write_dmn": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "Set to .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "write_mmn": {
+    "default": ".TRUE.",
+    "dimension": null,
+    "info": "Set to .false.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "write_sHu": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "Set to .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "write_sIu": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "Set to .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "write_spn": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "Set to .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "write_uHu": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "Set to .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "write_uIu": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "Set to .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "write_unk": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "if .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "write_unkg": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "Set to .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "wvfn_formatted": {
+    "default": ".FALSE.",
+    "dimension": null,
+    "info": "if .TRUE.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   }
+  }
+ },
+ "source": "PP/Doc/INPUT_pw2wannier90.def",
+ "version": "7.5"
+}

@@ -1,0 +1,22 @@
+<PP_INFO>
+  Test header (UPF v1 layout) for run-qe unit tests.
+</PP_INFO>
+<PP_HEADER>
+   0                   Version Number
+  Si                   Element
+   NC                  Norm - Conserving pseudopotential
+    F                  Nonlinear Core Correction
+ SLA  PZ   NOGX NOGC   PZ  Exchange-Correlation functional
+    4.00000000000      Z valence
+    0.00000000000      Total energy
+    0.0000000    0.0000000 Suggested cutoff for wfc and rho
+    1                  Max angular momentum component
+  431                  Number of points in mesh
+    2    2             Number of Wavefunctions, Number of Projectors
+ Wavefunctions         nl  l   occ
+                       3S  0  2.00
+                       3P  1  2.00
+</PP_HEADER>
+<PP_PSWFC>
+3S    0  2.00          Wavefunction
+</PP_PSWFC>

@@ -1,0 +1,331 @@
+{
+ "bands": {
+  "added": [],
+  "card_flags_changed": [],
+  "cards_added": [],
+  "cards_removed": [],
+  "default_changed": [],
+  "options_changed": [],
+  "removed": [],
+  "status_changed": [],
+  "type_changed": []
+ },
+ "dos": {
+  "added": [],
+  "card_flags_changed": [],
+  "cards_added": [],
+  "cards_removed": [],
+  "default_changed": [],
+  "options_changed": [],
+  "removed": [],
+  "status_changed": [],
+  "type_changed": []
+ },
+ "dynmat": {
+  "added": [
+   "INPUT.remove_interaction_blocks"
+  ],
+  "card_flags_changed": [],
+  "cards_added": [],
+  "cards_removed": [],
+  "default_changed": [],
+  "options_changed": [],
+  "removed": [],
+  "status_changed": [],
+  "type_changed": []
+ },
+ "hp": {
+  "added": [
+   "INPUTHP.determine_q_mesh_only",
+   "INPUTHP.dist_thr",
+   "INPUTHP.no_metq0"
+  ],
+  "card_flags_changed": [],
+  "cards_added": [],
+  "cards_removed": [],
+  "default_changed": [],
+  "options_changed": [],
+  "removed": [],
+  "status_changed": [],
+  "type_changed": []
+ },
+ "matdyn": {
+  "added": [
+   "INPUT.huang",
+   "INPUT.read_lr",
+   "INPUT.write_frc"
+  ],
+  "card_flags_changed": [],
+  "cards_added": [],
+  "cards_removed": [],
+  "default_changed": [],
+  "options_changed": [
+   {
+    "added": [
+     "'all'"
+    ],
+    "name": "INPUT.asr",
+    "removed": []
+   }
+  ],
+  "removed": [],
+  "status_changed": [],
+  "type_changed": []
+ },
+ "neb": {
+  "added": [],
+  "card_flags_changed": [],
+  "cards_added": [],
+  "cards_removed": [],
+  "default_changed": [],
+  "options_changed": [],
+  "removed": [],
+  "status_changed": [],
+  "type_changed": []
+ },
+ "ph": {
+  "added": [
+   "INPUTPH.dftd3_hess",
+   "INPUTPH.skip_upper"
+  ],
+  "card_flags_changed": [],
+  "cards_added": [],
+  "cards_removed": [],
+  "default_changed": [],
+  "options_changed": [],
+  "removed": [
+   "INPUTPH.skip_upperfan"
+  ],
+  "status_changed": [],
+  "type_changed": []
+ },
+ "pp": {
+  "added": [
+   "INPUTPP.n0",
+   "INPUTPP.nc",
+   "INPUTPP.title",
+   "INPUTPP.use_gauss_ldos"
+  ],
+  "card_flags_changed": [],
+  "cards_added": [],
+  "cards_removed": [],
+  "default_changed": [
+   {
+    "name": "INPUTPP.filplot",
+    "new": "'tmp.pp'",
+    "old": ""
+   },
+   {
+    "name": "INPUTPP.plot_num",
+    "new": "-1",
+    "old": ""
+   },
+   {
+    "name": "PLOT.filepp",
+    "new": "filepp(1)='tmp.pp'",
+    "old": "filepp(1)=filplot"
+   }
+  ],
+  "options_changed": [],
+  "removed": [],
+  "status_changed": [],
+  "type_changed": []
+ },
+ "projwfc": {
+  "added": [
+   "PROJWFC.diag_basis"
+  ],
+  "card_flags_changed": [],
+  "cards_added": [],
+  "cards_removed": [],
+  "default_changed": [],
+  "options_changed": [],
+  "removed": [],
+  "status_changed": [],
+  "type_changed": []
+ },
+ "pw": {
+  "added": [
+   "CONTROL.trism",
+   "CONTROL.twochem",
+   "ELECTRONS.diago_gs_nblock",
+   "ELECTRONS.diago_rmm_conv",
+   "ELECTRONS.diago_rmm_ndim",
+   "ELECTRONS.exx_maxstep",
+   "IONS.fire_alpha_init",
+   "IONS.fire_dtmax",
+   "IONS.fire_f_dec",
+   "IONS.fire_f_inc",
+   "IONS.fire_falpha",
+   "IONS.fire_nmin",
+   "IONS.fnhscl",
+   "IONS.fnosep",
+   "IONS.ndega",
+   "IONS.nhgrp",
+   "IONS.nhpcl",
+   "IONS.nhptyp",
+   "IONS.tgdiis_step",
+   "RISM.closure",
+   "RISM.ecutsolv",
+   "RISM.laue_both_hands",
+   "RISM.laue_buffer_left",
+   "RISM.laue_buffer_right",
+   "RISM.laue_expand_left",
+   "RISM.laue_expand_right",
+   "RISM.laue_nfit",
+   "RISM.laue_starting_left",
+   "RISM.laue_starting_right",
+   "RISM.laue_wall",
+   "RISM.laue_wall_epsilon",
+   "RISM.laue_wall_lj6",
+   "RISM.laue_wall_rho",
+   "RISM.laue_wall_sigma",
+   "RISM.laue_wall_z",
+   "RISM.mdiis1d_size",
+   "RISM.mdiis1d_step",
+   "RISM.mdiis3d_size",
+   "RISM.mdiis3d_step",
+   "RISM.nsolv",
+   "RISM.rism1d_bond_width",
+   "RISM.rism1d_conv_thr",
+   "RISM.rism1d_dielectric",
+   "RISM.rism1d_maxstep",
+   "RISM.rism1d_molesize",
+   "RISM.rism1d_nproc",
+   "RISM.rism3d_conv_level",
+   "RISM.rism3d_conv_thr",
+   "RISM.rism3d_maxstep",
+   "RISM.rism3d_planar_average",
+   "RISM.smear1d",
+   "RISM.smear3d",
+   "RISM.solute_epsilon",
+   "RISM.solute_lj",
+   "RISM.solute_sigma",
+   "RISM.starting1d",
+   "RISM.starting3d",
+   "RISM.tempv",
+   "SYSTEM.Hubbard_occ",
+   "SYSTEM.degauss_cond",
+   "SYSTEM.dmft",
+   "SYSTEM.dmft_prefix",
+   "SYSTEM.nbnd_cond",
+   "SYSTEM.nelec_cond",
+   "SYSTEM.nextffield",
+   "SYSTEM.pol_type",
+   "SYSTEM.sci_cb",
+   "SYSTEM.sci_vb",
+   "SYSTEM.sic_energy",
+   "SYSTEM.sic_gamma"
+  ],
+  "card_flags_changed": [
+   {
+    "added": [],
+    "card": "ADDITIONAL_K_POINTS",
+    "removed": [
+     "gamma"
+    ]
+   }
+  ],
+  "cards_added": [
+   "HUBBARD",
+   "SOLVENTS"
+  ],
+  "cards_removed": [],
+  "default_changed": [
+   {
+    "name": "FCP.fcp_mass",
+    "new": "5.D+6 / (xy area) for ESM only; 5.D+4 / (xy area) for ESM-RISM",
+    "old": "5.D+6 / (xy area) for ESM only;"
+   },
+   {
+    "name": "SYSTEM.tot_magnetization",
+    "new": "-10000 [unspecified]",
+    "old": "-1 [unspecified]"
+   }
+  ],
+  "options_changed": [
+   {
+    "added": [
+     "'a'",
+     "'b'",
+     "'c'",
+     "'fixa'",
+     "'fixb'",
+     "'fixc'"
+    ],
+    "name": "CELL.cell_dofree",
+    "removed": []
+   },
+   {
+    "added": [
+     "'minimal'"
+    ],
+    "name": "CONTROL.disk_io",
+    "removed": []
+   },
+   {
+    "added": [
+     "'rmm-davidson'",
+     "'rmm-paro'"
+    ],
+    "name": "ELECTRONS.diagonalization",
+    "removed": []
+   },
+   {
+    "added": [
+     "'fire'",
+     "'velocity-verlet'"
+    ],
+    "name": "IONS.ion_dynamics",
+    "removed": []
+   },
+   {
+    "added": [
+     "'nose'"
+    ],
+    "name": "IONS.ion_temperature",
+    "removed": []
+   },
+   {
+    "added": [
+     "'MBD'",
+     "'many-body-dispersion'",
+     "'mbd'"
+    ],
+    "name": "SYSTEM.vdw_corr",
+    "removed": [
+     "'many-body dispersion'"
+    ]
+   }
+  ],
+  "removed": [
+   "SYSTEM.Hubbard_J",
+   "SYSTEM.Hubbard_J0",
+   "SYSTEM.Hubbard_U",
+   "SYSTEM.Hubbard_V",
+   "SYSTEM.Hubbard_alpha",
+   "SYSTEM.Hubbard_parameters",
+   "SYSTEM.U_projection_type",
+   "SYSTEM.lda_plus_u",
+   "SYSTEM.lda_plus_u_kind"
+  ],
+  "status_changed": [],
+  "type_changed": []
+ },
+ "pw2wannier90": {
+  "note": "table missing for one version"
+ },
+ "q2r": {
+  "added": [
+   "INPUT.write_lr"
+  ],
+  "card_flags_changed": [],
+  "cards_added": [],
+  "cards_removed": [],
+  "default_changed": [],
+  "options_changed": [],
+  "removed": [],
+  "status_changed": [],
+  "type_changed": []
+ }
+}

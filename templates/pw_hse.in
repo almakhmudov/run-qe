@@ -1,0 +1,27 @@
+&CONTROL
+  calculation = 'scf'            ! relax with hybrids only with NC PPs (no US/PAW forces)
+  prefix      = 'si_hse'
+  outdir      = './tmp'
+  pseudo_dir  = '{PSEUDO_DIR}'
+/
+&SYSTEM
+  ibrav = 2, celldm(1) = 10.26, nat = 2, ntyp = 1
+  ecutwfc   = 30.0
+  input_dft = 'hse'              ! use PBE pseudopotentials
+  nqx1 = 3, nqx2 = 3, nqx3 = 3   ! Fock q-mesh: a divisor of the k-mesh; converge it for total energies, not only gaps
+  ! ecutfock = 60.0              ! NC only; default = ecutrho; lower values save time (test)
+  exxdiv_treatment = 'gygi-baldereschi'
+  x_gamma_extrapolation = .true.
+  nbnd = 8
+/
+&ELECTRONS
+  conv_thr = 1.0d-9
+  ! exx_maxstep = 100            ! 7.x: outer EXX loop limit
+/
+ATOMIC_SPECIES
+  Si  28.086  {Si_NC_PBE_UPF}
+ATOMIC_POSITIONS (crystal)
+  Si  0.00  0.00  0.00
+  Si  0.25  0.25  0.25
+K_POINTS (automatic)
+  6 6 6 0 0 0

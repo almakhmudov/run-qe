@@ -1,0 +1,10 @@
+&INPUTPP
+  outdir    = './tmp'
+  prefix    = 'si'
+  seedname  = 'si'
+  write_mmn = .true.
+  write_amn = .true.
+  write_unk = .false.            ! .true. only to plot Wannier functions (large files)
+  ! scdm_proj = .true., scdm_entanglement = 'erfc', scdm_mu = 10.0, scdm_sigma = 4.0
+  ! spin_component = 'up'        ! collinear spin: one run per channel
+/

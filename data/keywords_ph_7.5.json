@@ -1,0 +1,672 @@
+{
+ "cards": {
+  "QPOINTSSPECS": {
+   "flag_default": "",
+   "flags": [],
+   "variables": [
+    "nqs",
+    "xq1",
+    "xq2",
+    "xq3",
+    "nq"
+   ]
+  },
+  "_LINES_": {
+   "flag_default": "",
+   "flags": [],
+   "variables": [
+    "title_line"
+   ]
+  }
+ },
+ "executable": "ph.x",
+ "namelists": {
+  "INPUTPH": {
+   "ahc_dir": {
+    "default": "outdir // 'ahc_dir/'",
+    "dimension": null,
+    "info": "Directory where the output binary files are written.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "ahc_nbnd": {
+    "default": "",
+    "dimension": null,
+    "info": "Number of bands for which the electron self-energy is to be computed.",
+    "options": [],
+    "see": "",
+    "status": "REQUIRED",
+    "type": "INTEGER"
+   },
+   "ahc_nbndskip": {
+    "default": "0",
+    "dimension": null,
+    "info": "Number of bands to exclude when computing the self-energy.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "alpha_mix": {
+    "default": "alpha_mix(1)=0.7",
+    "dimension": {
+     "declared": "(niter)"
+    },
+    "info": "Mixing factor (for each iteration) for updating the scf potential: vnew(in) = alpha_mix*vold(out) + (1-alpha_mix)*vold(in)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "amass": {
+    "default": "0.0",
+    "dimension": {
+     "end": "ntyp",
+     "start": "1"
+    },
+    "info": "Atomic mass [amu] of each atomic type.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "asr": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "Apply Acoustic Sum Rule to dynamical matrix, effective charges Works only in conjunction with \"gamma_gamma\" tricks (see above)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "dek": {
+    "default": "1.0e-3",
+    "dimension": null,
+    "info": "Delta_xk used for wavefunction derivation wrt k.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "dftd3_hess": {
+    "default": "'prefix.hess'",
+    "dimension": null,
+    "info": "File where the D3 dispersion hessian matrix is read.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "diagonalization": {
+    "default": "'david'",
+    "dimension": null,
+    "info": "Diagonalization method for the non-SCF calculations.",
+    "options": [
+     "'david'",
+     "'cg'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "do_charge_neutral": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true., impose charge neutrality on the Born effective charges.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "do_long_range": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true., add the long-range part of the potential to the Fourier interpolated potential as in: S.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "drho_star": {
+    "default": "disabled",
+    "dimension": null,
+    "info": "It contains the following components: drho_star%open (logical, default: .false.) drho_star%dir (character, default: outdir//\"Rotated_DRHO\" or the ESPRESSO_FILDRHO_DIR environment variable) drho_star%ext (character, default: \"drho\") the e...",
+    "options": [],
+    "see": "dvscf_star",
+    "status": "",
+    "type": "STRUCTURE"
+   },
+   "dvscf_star": {
+    "default": "disabled",
+    "dimension": null,
+    "info": "It contains the following components: dvscf_star%open (logical, default: .false.) dvscf_star%dir (character, default: outdir//\"Rotated_DVSCF\" or the ESPRESSO_FILDVSCF_DIR environment variable) dvscf_star%ext (character, default: \"dvscf\")...",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "STRUCTURE"
+   },
+   "el_ph_nsigma": {
+    "default": "10",
+    "dimension": null,
+    "info": "The number of double-delta smearing values used in an electron-phonon coupling calculation.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "el_ph_sigma": {
+    "default": "0.02",
+    "dimension": null,
+    "info": "The spacing between double-delta smearing values used in an electron-phonon coupling calculation.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "electron_phonon": {
+    "default": "' '",
+    "dimension": null,
+    "info": "Options are:",
+    "options": [
+     "'simple'",
+     "'interpolated'",
+     "'lambda_tetra'",
+     "'gamma_tetra'",
+     "'epa'",
+     "'ahc'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "elop": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "epsil": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "eth_ns": {
+    "default": "1.0e-12",
+    "dimension": null,
+    "info": "Threshold for non-scf wavefunction calculation.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "eth_rps": {
+    "default": "1.0d-9",
+    "dimension": null,
+    "info": "Threshold for calculation of Pc R |psi>.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "fildrho": {
+    "default": "' '",
+    "dimension": null,
+    "info": "File where the charge density responses are written.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "fildvscf": {
+    "default": "' '",
+    "dimension": null,
+    "info": "File where the the potential variation is written (for later use in electron-phonon calculation, see also fildrho).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "fildyn": {
+    "default": "'matdyn'",
+    "dimension": null,
+    "info": "File where the dynamical matrix is written.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "fpol": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "k1": {
+    "default": "0,0,0,0,0,0",
+    "dimension": null,
+    "info": "When these parameters are specified the phonon program runs a pw non-self consistent calculation with a different k-point grid thant that used for the charge density.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "k2": {
+    "default": "0,0,0,0,0,0",
+    "dimension": null,
+    "info": "When these parameters are specified the phonon program runs a pw non-self consistent calculation with a different k-point grid thant that used for the charge density.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "k3": {
+    "default": "0,0,0,0,0,0",
+    "dimension": null,
+    "info": "When these parameters are specified the phonon program runs a pw non-self consistent calculation with a different k-point grid thant that used for the charge density.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "last_irr": {
+    "default": "3*nat",
+    "dimension": null,
+    "info": "Perform calculations only from start_irr to last_irr irreducible representations.",
+    "options": [],
+    "see": "start_irr",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "last_q": {
+    "default": "number of q points",
+    "dimension": null,
+    "info": "Used only when ldisp=.true..",
+    "options": [],
+    "see": "start_q",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "ldiag": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "ldisp": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "ldvscf_interpolate": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true., use Fourier interpolation of phonon potential to compute the induced part of phonon potential at each q point.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "lnoloc": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "low_directory_check": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "lqdir": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "lraman": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "lrpa": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "lshift_q": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "Use a wave-vector grid displaced by half a grid step in each direction - meaningful only when ldisp is .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "max_seconds": {
+    "default": "1.d7",
+    "dimension": null,
+    "info": "Maximum allowed run time before the job stops smoothly.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "modenum": {
+    "default": "0",
+    "dimension": null,
+    "info": "For single-mode phonon calculation : modenum is the index of the irreducible representation (irrep) into which the reducible representation formed by the 3*nat atomic displacements are decomposed in order to perform the phonon calculation.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nat_todo": {
+    "default": "0, i.e. displace all atoms",
+    "dimension": null,
+    "info": "Choose the subset of atoms to be used in the linear response calculation: nat_todo atoms, specified in input (see below) are displaced.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "niter_ph": {
+    "default": "maxter=100",
+    "dimension": null,
+    "info": "Maximum number of iterations in a scf step.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nk1": {
+    "default": "0,0,0,0,0,0",
+    "dimension": null,
+    "info": "When these parameters are specified the phonon program runs a pw non-self consistent calculation with a different k-point grid thant that used for the charge density.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nk2": {
+    "default": "0,0,0,0,0,0",
+    "dimension": null,
+    "info": "When these parameters are specified the phonon program runs a pw non-self consistent calculation with a different k-point grid thant that used for the charge density.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nk3": {
+    "default": "0,0,0,0,0,0",
+    "dimension": null,
+    "info": "When these parameters are specified the phonon program runs a pw non-self consistent calculation with a different k-point grid thant that used for the charge density.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nmix_ph": {
+    "default": "4",
+    "dimension": null,
+    "info": "Number of iterations used in potential mixing.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nogg": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "nq1": {
+    "default": "0,0,0",
+    "dimension": null,
+    "info": "Parameters of the Monkhorst-Pack grid (no offset) used when ldisp=.true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nq2": {
+    "default": "0,0,0",
+    "dimension": null,
+    "info": "Parameters of the Monkhorst-Pack grid (no offset) used when ldisp=.true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nq3": {
+    "default": "0,0,0",
+    "dimension": null,
+    "info": "Parameters of the Monkhorst-Pack grid (no offset) used when ldisp=.true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "only_init": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "outdir": {
+    "default": "value of the @tt ESPRESSO_TMPDIR environment variable if set; current directory ('./') otherwise",
+    "dimension": null,
+    "info": "Directory containing input, output, and scratch files; must be the same as specified in the calculation of the unperturbed system.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "prefix": {
+    "default": "'pwscf'",
+    "dimension": null,
+    "info": "Prepended to input/output filenames; must be the same used in the calculation of unperturbed system.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "q2d": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "q_in_band_form": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "This flag is used only when qplot is .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "qplot": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "read_dns_bare": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "recover": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "reduce_io": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "Reduce I/O to the strict minimum.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "search_sym": {
+    "default": ".true.",
+    "dimension": null,
+    "info": "Set it to .false.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "skip_upper": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true., skip calculation of the upper Fan self-energy, which involves solving the Sternheimer equation.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "start_irr": {
+    "default": "1",
+    "dimension": null,
+    "info": "Perform calculations only from start_irr to last_irr irreducible representations.",
+    "options": [],
+    "see": "last_irr",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "start_q": {
+    "default": "1",
+    "dimension": null,
+    "info": "Used only when ldisp=.true..",
+    "options": [],
+    "see": "last_q",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "tr2_ph": {
+    "default": "1e-12",
+    "dimension": null,
+    "info": "Threshold for self-consistency.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "trans": {
+    "default": ".true.",
+    "dimension": null,
+    "info": "If .false.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "verbosity": {
+    "default": "'default'",
+    "dimension": null,
+    "info": "Options are:",
+    "options": [
+     "'debug'",
+     "'high'",
+     "'medium'",
+     "'low'",
+     "'default'",
+     "'minimal'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "wpot_dir": {
+    "default": "outdir // 'w_pot/'",
+    "dimension": null,
+    "info": "Directory where the w_pot binary files are written.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "zeu": {
+    "default": "zeu= epsil",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "zue": {
+    "default": ".false.",
+    "dimension": null,
+    "info": "If .true.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   }
+  }
+ },
+ "source": "PHonon/Doc/INPUT_PH.def",
+ "version": "7.5"
+}

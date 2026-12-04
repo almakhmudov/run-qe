@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+*.skill
+# local site configuration (may contain account names)
+config.yaml
+# QE run products, if someone runs examples inside the repo
+tmp/
+*.save/
+*.wfc*
+*.mix*
+CRASH
+*.EXIT
+.DS_Store

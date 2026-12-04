@@ -1,0 +1,40 @@
+BEGIN
+BEGIN_PATH_INPUT
+&PATH
+  string_method = 'neb', nstep_path = 20, num_of_images = 7,
+  opt_scheme = 'broyden', CI_scheme = 'auto', path_thr = 0.1D0
+/
+END_PATH_INPUT
+BEGIN_ENGINE_INPUT
+&CONTROL
+  prefix = 'h2h'
+/
+&SYSTEM
+  ibrav = 0, nat = 3, ntyp = 1, ecutwfc = 20.0, ecutrho = 100.0,
+  nspin = 2, starting_magnetization = 0.5,
+  occupations = 'smearing', degauss = 0.003
+/
+&ELECTRONS
+  conv_thr = 1.0D-8
+/
+ATOMIC_SPECIES
+H  1.00794  H.pbe-rrkjus_psl.1.0.0.UPF
+BEGIN_POSITIONS
+FIRST_IMAGE
+ATOMIC_POSITIONS (bohr)
+H  -4.56670 0.0 0.0  0 0 0
+H   0.00000 0.0 0.0  1 0 0
+H   1.55776 0.0 0.0  1 0 0
+LAST_IMAGE
+ATOMIC_POSITIONS (bohr)
+H  -4.56670 0.0 0.0
+H  -3.00894 0.0 0.0
+H   1.55776 0.0 0.0
+END_POSITIONS
+K_POINTS (gamma)
+CELL_PARAMETERS (bohr)
+ 12.0 0.0 0.0
+ 0.0 5.0 0.0
+ 0.0 0.0 5.0
+END_ENGINE_INPUT
+END

@@ -1,0 +1,10 @@
+! hp.x after a DFT+U scf (pw_dftu_*.in) with small but non-zero U on the Hubbard sites
+! (or U = 1e-8 for a "U from scratch" estimate). Same prefix/outdir as the scf.
+&INPUTHP
+  prefix  = 'mno'
+  outdir  = './tmp'
+  nq1 = 2, nq2 = 2, nq3 = 2      ! q-mesh: converge; must be compatible with the k-mesh
+  conv_thr_chi = 1.0d-6
+  iverbosity = 2
+  ! perturb_only_atom(1) = .true.   ! split the work (with compute_hp = .true. to collect)
+/

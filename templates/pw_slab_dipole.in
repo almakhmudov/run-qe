@@ -1,0 +1,33 @@
+! Neutral asymmetric slab with the dipole correction along z.
+&CONTROL
+  calculation = 'scf'
+  prefix      = 'slab'
+  outdir      = './tmp'
+  pseudo_dir  = '{PSEUDO_DIR}'
+  tefield     = .true.
+  dipfield    = .true.
+/
+&SYSTEM
+  ibrav = 0, nat = {NAT}, ntyp = {NTYP}
+  ecutwfc = {ECUTWFC}
+  edir    = 3
+  emaxpos = 0.95                 ! sawtooth maximum: must lie in the vacuum, away from atoms
+  eopreg  = 0.05                 ! width of the decreasing region: also in vacuum
+  eamp    = 0.0                  ! no external field, only the dipole correction
+  occupations = 'smearing', smearing = 'mv', degauss = 0.01
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  mixing_mode = 'local-TF'       ! helps SCF convergence of slabs
+  mixing_beta = 0.3
+/
+ATOMIC_SPECIES
+  {species lines}
+CELL_PARAMETERS (angstrom)
+  {a1}
+  {a2}
+  0.0 0.0 {c}                    ! slab plus at least 12-15 A of vacuum; converge
+ATOMIC_POSITIONS (angstrom)
+  {positions; slab centred away from z = emaxpos*c}
+K_POINTS (automatic)
+  {k1} {k2} 1 0 0 0

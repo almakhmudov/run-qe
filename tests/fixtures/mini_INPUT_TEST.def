@@ -1,0 +1,38 @@
+input_description -distribution {Quantum ESPRESSO} -package Test -program test.x {
+    toc {}
+    intro { A tiny {test} description with braces. }
+    namelist CONTROL {
+        var calculation -type CHARACTER {
+            default { 'scf' }
+            options {
+                info { What to do: }
+                opt -val 'scf' {}
+                opt -val {'nscf', 'bands'} { non-scf runs }
+            }
+        }
+        dimension celldm -start 1 -end 6 -type REAL {
+            info { Crystallographic constants. }
+        }
+        var alpha_mix(niter) -type REAL {
+            default { 0.7 }
+            info { Mixing factor. }
+        }
+        vargroup -type INTEGER {
+            var nr1
+            var nr2
+            info { FFT mesh. }
+        }
+        choose {
+            when -test "a" {
+                var hidden_in_branch -type LOGICAL { default { .false. } info { Branch var. } }
+            }
+        }
+    }
+    card K_POINTS {
+        flag kpoint_type -use optional {
+            enum { tpiba | automatic | gamma }
+            default { tpiba }
+        }
+        syntax { line { var nk1 -type INTEGER { } } }
+    }
+}

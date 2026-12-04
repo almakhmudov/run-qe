@@ -1,0 +1,294 @@
+{
+ "cards": {},
+ "executable": "pp.x",
+ "namelists": {
+  "INPUTPP": {
+   "degauss_ldos": {
+    "default": "degauss (converted to eV)",
+    "dimension": null,
+    "info": "broadening of energy levels for LDOS (in eV).",
+    "options": [],
+    "see": "",
+    "status": "OPTIONAL",
+    "type": "REAL"
+   },
+   "delta_e": {
+    "default": "0.1",
+    "dimension": null,
+    "info": "spacing of energy grid (in eV).",
+    "options": [],
+    "see": "",
+    "status": "OPTIONAL",
+    "type": "REAL"
+   },
+   "emax": {
+    "default": "",
+    "dimension": null,
+    "info": "upper boundary of energy grid (in eV).",
+    "options": [],
+    "see": "",
+    "status": "OPTIONAL",
+    "type": "REAL"
+   },
+   "emin": {
+    "default": "e_fermi",
+    "dimension": null,
+    "info": "lower boundary of energy grid (in eV).",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "filplot": {
+    "default": "",
+    "dimension": null,
+    "info": "file \"filplot\" contains the quantity selected by plot_num (can be saved for further processing)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "kband": {
+    "default": "",
+    "dimension": {
+     "end": "2",
+     "start": "1"
+    },
+    "info": "Band(s) to be plotted.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "kpoint": {
+    "default": "",
+    "dimension": {
+     "end": "2",
+     "start": "1"
+    },
+    "info": "Unpolarized and noncollinear case: k-point(s) to be plotted LSDA: k-point(s) and spin polarization to be plotted (spin-up and spin-down correspond to different k-points!) To plot a single kpoint ikpt, specify kpoint=ikpt or kpoint(1)=ikp...",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "lsign": {
+    "default": "",
+    "dimension": null,
+    "info": "if true and k point is Gamma, plot |psi|^2 sign(psi)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "LOGICAL"
+   },
+   "outdir": {
+    "default": "value of the @tt ESPRESSO_TMPDIR environment variable if set; current directory ('./') otherwise",
+    "dimension": null,
+    "info": "directory containing the input data, i.e.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "plot_num": {
+    "default": "",
+    "dimension": null,
+    "info": "Selects what to save in filplot: 0 = electron (pseudo-)charge density 1 = total potential V_bare + V_H + V_xc 2 = local ionic potential V_bare 3 = local density of states at specific energy or grid of energies (number of states per volum...",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "prefix": {
+    "default": "",
+    "dimension": null,
+    "info": "prefix of files saved by program pw.x",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "sample_bias": {
+    "default": "",
+    "dimension": null,
+    "info": "the bias of the sample (Ry) in stm images",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "spin_component": {
+    "default": "0",
+    "dimension": {
+     "end": "2",
+     "start": "1"
+    },
+    "info": "0 = total charge (default value), 1 = spin up charge, 2 = spin down charge.",
+    "options": [],
+    "see": "",
+    "status": "OPTIONAL",
+    "type": "INTEGER"
+   }
+  },
+  "PLOT": {
+   "e1": {
+    "default": "",
+    "dimension": {
+     "end": "3",
+     "start": "1"
+    },
+    "info": "3D vector which determines the plotting line (in alat units)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "e2": {
+    "default": "",
+    "dimension": {
+     "end": "3",
+     "start": "1"
+    },
+    "info": "3D vectors which determine the plotting plane (in alat units) BEWARE: e1 and e2 must be orthogonal",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "e3": {
+    "default": "",
+    "dimension": {
+     "end": "3",
+     "start": "1"
+    },
+    "info": "3D vectors which determine the plotting parallelepiped (if present, must be orthogonal) e1, e2, and e3 are in alat units !",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "fileout": {
+    "default": "standard output",
+    "dimension": null,
+    "info": "name of the file to which the plot is written",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "filepp": {
+    "default": "filepp(1)=filplot",
+    "dimension": {
+     "end": "nfile",
+     "start": "1"
+    },
+    "info": "nfile = 1 : file containing the quantity to be plotted nfile > 1 : see weight",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "iflag": {
+    "default": "",
+    "dimension": null,
+    "info": "0 = 1D plot of the spherical average 1 = 1D plot 2 = 2D plot 3 = 3D plot 4 = 2D polar plot on a sphere",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "interpolation": {
+    "default": "'fourier'",
+    "dimension": null,
+    "info": "Type of interpolation:",
+    "options": [
+     "'fourier'",
+     "'bspline'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "nfile": {
+    "default": "1",
+    "dimension": null,
+    "info": "the number of data files to read",
+    "options": [],
+    "see": "",
+    "status": "OPTIONAL",
+    "type": "INTEGER"
+   },
+   "nx": {
+    "default": "",
+    "dimension": null,
+    "info": "number of points in the line: rho(i) = rho( x0 + e1 * (i-1)/(nx-1) ), i=1, nx",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "ny": {
+    "default": "",
+    "dimension": null,
+    "info": "Number of points in the plane: rho(i,j) = rho( x0 + e1 * (i-1)/(nx-1) + e2 * (j-1)/(ny-1) ), i=1,nx ; j=1,ny",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "nz": {
+    "default": "",
+    "dimension": null,
+    "info": "Number of points in the parallelepiped: rho(i,j,k) = rho( x0 + e1 * (i-1)/nx + e2 * (j-1)/ny + e3 * (k-1)/nz ), i = 1, nx ; j = 1, ny ; k = 1, nz - If output_format = 3 (XCRYSDEN), the above variables are used to determine the grid to plot.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "output_format": {
+    "default": "",
+    "dimension": null,
+    "info": "(ignored on 1D plot) 0 = format suitable for gnuplot (1D) 1 = obsolete format no longer supported 2 = format suitable for plotrho (2D) 3 = format suitable for XCRYSDEN (2D or user-supplied 3D region) 4 = obsolete format no longer support...",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "INTEGER"
+   },
+   "radius": {
+    "default": "",
+    "dimension": null,
+    "info": "Radius of the sphere (alat units), centered at (0,0,0)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "weight": {
+    "default": "weight(1)=1.0",
+    "dimension": {
+     "end": "nfile",
+     "start": "1"
+    },
+    "info": "weighing factors: assuming that rho(i) is the quantity read from filepp(i), the quantity that will be plotted is: weight(1)*rho(1) + weight(2)*rho(2) + weight(3)*rho(3) + ...",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "x0": {
+    "default": "",
+    "dimension": {
+     "end": "3",
+     "start": "1"
+    },
+    "info": "3D vector, origin of the line (in alat units)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   }
+  }
+ },
+ "source": "PP/Doc/INPUT_PP.def",
+ "version": "6.8"
+}

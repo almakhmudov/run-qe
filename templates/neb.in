@@ -1,0 +1,42 @@
+BEGIN
+BEGIN_PATH_INPUT
+&PATH
+  string_method = 'neb'
+  num_of_images = 7
+  nstep_path    = 100
+  opt_scheme    = 'broyden'
+  CI_scheme     = 'auto'         ! climbing image once the path is reasonable
+  path_thr      = 0.05           ! eV/A
+  k_max = 0.3, k_min = 0.2       ! a.u.
+/
+END_PATH_INPUT
+BEGIN_ENGINE_INPUT
+&CONTROL
+  prefix     = '{PREFIX}'
+  outdir     = './tmp'
+  pseudo_dir = '{PSEUDO_DIR}'
+/
+&SYSTEM
+  ibrav = 0, nat = {NAT}, ntyp = {NTYP}
+  ecutwfc = {ECUTWFC}
+  occupations = 'smearing', smearing = 'mv', degauss = 0.01
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+/
+ATOMIC_SPECIES
+  {species lines}
+BEGIN_POSITIONS
+FIRST_IMAGE
+ATOMIC_POSITIONS (angstrom)
+  {initial positions; same atom order in every image}
+LAST_IMAGE
+ATOMIC_POSITIONS (angstrom)
+  {final positions}
+END_POSITIONS
+K_POINTS (automatic)
+  {k1} {k2} {k3} 0 0 0
+CELL_PARAMETERS (angstrom)
+  {cell}
+END_ENGINE_INPUT
+END

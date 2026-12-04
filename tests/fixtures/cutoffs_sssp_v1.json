@@ -1,0 +1,16 @@
+{
+ "Si": {
+  "filename": "Si.test-nc.UPF",
+  "md5": "00000000000000000000000000000000",
+  "pseudopotential": "test",
+  "cutoff_wfc": 30.0,
+  "cutoff_rho": 240.0
+ },
+ "Fe": {
+  "filename": "Fe.test-us.UPF",
+  "md5": "3e51ce88698d1f2f992f5ab3398ff1a4",
+  "pseudopotential": "test",
+  "cutoff_wfc": 90.0,
+  "cutoff_rho": 1080.0
+ }
+}

@@ -1,0 +1,340 @@
+{
+ "bands": {
+  "documented_not_read": {},
+  "has_doc_table": true,
+  "readers": [
+   "PP/src/bands.f90"
+  ],
+  "undocumented": {}
+ },
+ "dos": {
+  "documented_not_read": {},
+  "has_doc_table": true,
+  "readers": [
+   "PP/src/dos.f90"
+  ],
+  "undocumented": {}
+ },
+ "dynmat": {
+  "documented_not_read": {
+   "INPUT": [
+    "el_ph_nsig",
+    "el_ph_sigma"
+   ]
+  },
+  "has_doc_table": true,
+  "readers": [
+   "PHonon/PH/dynmat.f90"
+  ],
+  "undocumented": {}
+ },
+ "hp": {
+  "documented_not_read": {},
+  "has_doc_table": true,
+  "readers": [
+   "HP/src/hp_readin.f90"
+  ],
+  "undocumented": {
+   "INPUTHP": [
+    "background",
+    "disable_type_analysis",
+    "skip_atom"
+   ]
+  }
+ },
+ "matdyn": {
+  "documented_not_read": {},
+  "has_doc_table": true,
+  "readers": [
+   "PHonon/PH/matdyn.f90"
+  ],
+  "undocumented": {
+   "INPUT": [
+    "el_ph_nsigma",
+    "fildyn",
+    "fildyn_prefix",
+    "point_label_type",
+    "remove_interaction_blocks"
+   ]
+  }
+ },
+ "neb": {
+  "documented_not_read": {},
+  "has_doc_table": true,
+  "readers": [
+   "NEB/src/path_input_parameters_module.f90"
+  ],
+  "undocumented": {
+   "PATH": [
+    "fcp_max_volt",
+    "fcp_ndiis",
+    "fcp_rdiis",
+    "fixed_tan"
+   ]
+  }
+ },
+ "ph": {
+  "documented_not_read": {},
+  "has_doc_table": true,
+  "readers": [
+   "PHonon/PH/phq_readin.f90"
+  ],
+  "undocumented": {
+   "INPUTPH": [
+    "d2ns_type",
+    "el_ph_ngauss",
+    "elph_nbnd_max",
+    "elph_nbnd_min",
+    "iverbosity",
+    "kx",
+    "ky",
+    "kz",
+    "lmultipole",
+    "only_wfc"
+   ]
+  }
+ },
+ "pp": {
+  "documented_not_read": {},
+  "has_doc_table": true,
+  "readers": [
+   "PP/src/postproc.f90",
+   "PP/src/chdens_module.f90"
+  ],
+  "undocumented": {
+   "INPUTPP": [
+    "dz",
+    "z"
+   ],
+   "PLOT": [
+    "direction",
+    "heightmax",
+    "heightmin",
+    "isostm_flag",
+    "isovalue"
+   ]
+  }
+ },
+ "projwfc": {
+  "documented_not_read": {},
+  "has_doc_table": true,
+  "readers": [
+   "PP/src/projwfc.f90"
+  ],
+  "undocumented": {
+   "PROJWFC": [
+    "ef_0",
+    "filowdin",
+    "lforcet",
+    "lgww"
+   ]
+  }
+ },
+ "pw": {
+  "documented_not_read": {
+   "CONTROL": [
+    "lkpoint_dir"
+   ],
+   "SYSTEM": [
+    "ensemble_energies"
+   ]
+  },
+  "has_doc_table": true,
+  "readers": [
+   "Modules/input_parameters.f90",
+   "Modules/input_parameters.f90",
+   "Modules/input_parameters.f90",
+   "Modules/input_parameters.f90",
+   "Modules/input_parameters.f90",
+   "Modules/input_parameters.f90",
+   "Modules/input_parameters.f90"
+  ],
+  "undocumented": {
+   "CELL": [
+    "cell_damping",
+    "cell_nstepe",
+    "cell_parameters",
+    "cell_temperature",
+    "cell_velocities",
+    "fnoseh",
+    "greash",
+    "temph",
+    "treinit_gvecs"
+   ],
+   "CONTROL": [
+    "ekin_conv_thr",
+    "input_xml_schema_file",
+    "isave",
+    "lecrpa",
+    "memory",
+    "ndr",
+    "ndw",
+    "point_label_type",
+    "refg",
+    "saverho",
+    "symmetry_with_labels",
+    "tabps",
+    "tefield2",
+    "tqmmm",
+    "use_spinflip",
+    "use_wannier",
+    "vdw_table_name"
+   ],
+   "ELECTRONS": [
+    "ampre",
+    "diis_achmix",
+    "diis_chguess",
+    "diis_delt",
+    "diis_ethr",
+    "diis_fthr",
+    "diis_g0chmix",
+    "diis_g1chmix",
+    "diis_hcut",
+    "diis_maxstep",
+    "diis_nchmix",
+    "diis_nreset",
+    "diis_nrot",
+    "diis_rot",
+    "diis_rothr",
+    "diis_size",
+    "diis_temp",
+    "diis_wthr",
+    "dt_emin",
+    "efield2",
+    "ekincw",
+    "electron_damping",
+    "electron_damping_emin",
+    "electron_dynamics",
+    "electron_temperature",
+    "electron_velocities",
+    "emass",
+    "emass_cutoff",
+    "emass_cutoff_emin",
+    "emass_emin",
+    "epol",
+    "epol2",
+    "etresh",
+    "fermi_energy",
+    "fnosee",
+    "grease",
+    "lambda_cold",
+    "maxiter",
+    "n_inner",
+    "niter_cg_restart",
+    "niter_cold_restart",
+    "occmass",
+    "occupation_constraints",
+    "occupation_damping",
+    "occupation_dynamics",
+    "ortho_eps",
+    "ortho_max",
+    "orthogonalization",
+    "passop",
+    "pre_state",
+    "rotation_damping",
+    "rotation_dynamics",
+    "rotmass",
+    "tbeta_smoothing",
+    "tcg",
+    "tcpbo",
+    "tq_smoothing"
+   ],
+   "FCP": [
+    "fcp_rdiis"
+   ],
+   "IONS": [
+    "amprp",
+    "greasp",
+    "iesr",
+    "ion_damping",
+    "ion_maxstep",
+    "ion_nstepe",
+    "ion_radius",
+    "tranp"
+   ],
+   "RISM": [
+    "laue_buffer_left_solu",
+    "laue_buffer_left_solv",
+    "laue_buffer_right_solu",
+    "laue_buffer_right_solv",
+    "laue_reference",
+    "rism1d_nproc_switch",
+    "rmax1d",
+    "rmax_lj"
+   ],
+   "SYSTEM": [
+    "a_pen",
+    "alpha_pen",
+    "b_field",
+    "esm_a",
+    "esm_debug",
+    "esm_debug_gpmax",
+    "esm_zb",
+    "force_pairing",
+    "gcscf_gh",
+    "gcscf_gk",
+    "gcscf_ignore_mun",
+    "hub_pot_fix",
+    "hubbard_alpha",
+    "hubbard_alpha_back",
+    "hubbard_j",
+    "hubbard_j0",
+    "hubbard_parameters",
+    "hubbard_u",
+    "hubbard_u_back",
+    "hubbard_v",
+    "la2f",
+    "lda_plus_u",
+    "lda_plus_u_kind",
+    "mbd_vdw",
+    "n_proj",
+    "nr1b",
+    "nr2b",
+    "nr3b",
+    "nscdm",
+    "orbital_resolved",
+    "ref_alat",
+    "reserv",
+    "reserv_back",
+    "scdm",
+    "scdmden",
+    "scdmgrd",
+    "sic",
+    "sic_alpha",
+    "sic_epsilon",
+    "sigma_pen",
+    "step_pen",
+    "ts_vdw",
+    "u_projection_type",
+    "yukawa"
+   ]
+  }
+ },
+ "pw2wannier90": {
+  "documented_not_read": {},
+  "has_doc_table": true,
+  "readers": [
+   "PP/src/pw2wannier90.f90"
+  ],
+  "undocumented": {
+   "INPUTPP": [
+    "atom_proj_frozen",
+    "write_eig"
+   ]
+  }
+ },
+ "q2r": {
+  "documented_not_read": {},
+  "has_doc_table": true,
+  "readers": [
+   "PHonon/PH/q2r.f90"
+  ],
+  "undocumented": {
+   "INPUT": [
+    "el_ph_nsigma",
+    "la2f",
+    "prefix"
+   ]
+  }
+ }
+}

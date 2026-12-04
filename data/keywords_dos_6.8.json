@@ -1,0 +1,96 @@
+{
+ "cards": {},
+ "executable": "dos.x",
+ "namelists": {
+  "DOS": {
+   "DeltaE": {
+    "default": "",
+    "dimension": null,
+    "info": "energy grid step (eV)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "Emax": {
+    "default": "band extrema",
+    "dimension": null,
+    "info": "min, max energy (eV) for DOS plot.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "Emin": {
+    "default": "band extrema",
+    "dimension": null,
+    "info": "min, max energy (eV) for DOS plot.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "bz_sum": {
+    "default": "'smearing' if degauss is given in input; options read from the xml data file otherwise.",
+    "dimension": null,
+    "info": "Keyword selecting the method for BZ summation.",
+    "options": [
+     "'smearing'",
+     "'tetrahedra'",
+     "'tetrahedra_lin'",
+     "'tetrahedra_opt'"
+    ],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "degauss": {
+    "default": "",
+    "dimension": null,
+    "info": "gaussian broadening, Ry (not eV!) (see below)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "REAL"
+   },
+   "fildos": {
+    "default": "' prefix.dos'",
+    "dimension": null,
+    "info": "output file containing DOS(E)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "ngauss": {
+    "default": "0",
+    "dimension": null,
+    "info": "Type of gaussian broadening: = 0 Simple Gaussian (default) = 1 Methfessel-Paxton of order 1 = -1 \"cold smearing\" (Marzari-Vanderbilt-DeVita-Payne) =-99 Fermi-Dirac function",
+    "options": [],
+    "see": "",
+    "status": "optional",
+    "type": "INTEGER"
+   },
+   "outdir": {
+    "default": "value of the @tt ESPRESSO_TMPDIR environment variable if set; current directory ('./') otherwise",
+    "dimension": null,
+    "info": "directory containing the input data, i.e.",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   },
+   "prefix": {
+    "default": "'pwscf'",
+    "dimension": null,
+    "info": "prefix of input file produced by pw.x (wavefunctions are not needed)",
+    "options": [],
+    "see": "",
+    "status": "",
+    "type": "CHARACTER"
+   }
+  }
+ },
+ "source": "PP/Doc/INPUT_DOS.def",
+ "version": "6.8"
+}

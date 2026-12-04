@@ -1,0 +1,27 @@
+&CONTROL
+  calculation = 'md'
+  prefix      = 'si_md'
+  outdir      = './tmp'
+  pseudo_dir  = '{PSEUDO_DIR}'
+  dt          = 20.0           ! Rydberg atomic units (about 0.97 fs)
+  nstep       = 50             ! short MD only; use ASE/MLIP or CP for long runs
+/
+&SYSTEM
+  ibrav = 2, celldm(1) = 10.26, nat = 2, ntyp = 1
+  ecutwfc = 30.0
+  nosym = .true.               ! symmetry may break during MD
+/
+&ELECTRONS
+  conv_thr = 1.0d-9
+/
+&IONS
+  ion_temperature = 'initial'  ! 'rescaling', 'berendsen', 'andersen', 'svr'; 7.x also 'nose'
+  tempw = 300.0                ! K
+/
+ATOMIC_SPECIES
+  Si  28.086  {Si_UPF}
+ATOMIC_POSITIONS (crystal)
+  Si  0.00  0.00  0.00
+  Si  0.25  0.25  0.25
+K_POINTS (automatic)
+  4 4 4 0 0 0
